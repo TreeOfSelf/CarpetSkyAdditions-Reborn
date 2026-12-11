@@ -2,12 +2,15 @@ package com.jsorrell.carpetskyadditions.mixin;
 
 import com.jsorrell.carpetskyadditions.helpers.TraderCamelHelper;
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
+import java.util.List;
 import java.util.Optional;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BiomeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -35,6 +38,9 @@ import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 public abstract class WanderingTraderSpawnerMixin {
     @Unique
     private int currentSpawnTimer;
+
+    @Unique
+    private ServerPlayer forcedPlayer;
 
     @Shadow
     private int tickDelay;
@@ -147,17 +153,38 @@ public abstract class WanderingTraderSpawnerMixin {
 
         data.setSpawnDelay(spawnDelay);
 
-        if (trySpawn && level.getGameRules().get(GameRules.SPAWN_MOBS)) {
-            int spawnChance = data.spawnChance();
-            if (random.nextInt(100 < spawnChance ? 1000 : 100) < spawnChance && spawn(level)) {
-                data.setSpawnChance(25);
-            } else {
-                data.setSpawnChance(
-                    Mth.clamp(
-                        spawnChance + 25,
-                        25,
-                        (int) Math.round(SkyAdditionsSettings.maxWanderingTraderSpawnChance * 1000d)));
+        if (!trySpawn || !level.getGameRules().get(GameRules.SPAWN_MOBS)) {
+            return;
+        }
+
+        // Every player gets their own roll, so a busy server doesn't dilute everyone's odds.
+        for (ServerPlayer player : List.copyOf(level.players())) {
+            if (!player.isAlive() || player.isSpectator()) {
+                continue;
+            }
+            if (random.nextDouble() >= SkyAdditionsSettings.maxWanderingTraderSpawnChance) {
+                continue;
+            }
+            if (!level.getEntitiesOfClass(WanderingTrader.class, player.getBoundingBox().inflate(48)).isEmpty()) {
+                continue;
+            }
+            forcedPlayer = player;
+            try {
+                spawn(level);
+            } finally {
+                forcedPlayer = null;
             }
         }
+    }
+
+    @WrapOperation(method = "spawn", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;getRandomPlayer()Lnet/minecraft/server/level/ServerPlayer;"))
+    private ServerPlayer useForcedPlayer(ServerLevel level, Operation<ServerPlayer> original) {
+        return forcedPlayer != null ? forcedPlayer : original.call(level);
+    }
+
+    // The per-player roll above is the whole chance; skip vanilla's extra 1 in 10.
+    @WrapOperation(method = "spawn", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextInt(I)I"))
+    private int skipVanillaTenthRoll(RandomSource random, int bound, Operation<Integer> original) {
+        return forcedPlayer != null ? 0 : original.call(random, bound);
     }
 }
