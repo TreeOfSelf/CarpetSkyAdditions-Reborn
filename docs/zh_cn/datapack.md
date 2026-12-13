@@ -13,8 +13,7 @@
 
 世界出生平台使用的是在
 `data/carpetskyadditions/worldgen/configured_feature/spawn_platform.json`
-中定义的一个已配置特性。
-默认情况下，它会在 y=63 的高度，以 (-4, -1) 的偏移量加载
+中定义的一个已配置特性。默认情况下，它会在 y=63 的高度，以 (-4, -1) 的偏移量加载
 `data/carpetskyadditions/structures/spawn_platform.nbt`
 中定义的结构。
 
@@ -50,7 +49,7 @@
 
 通过在数据包中删除 `skyblock/data/minecraft/loot_table/entities/piglin_brute.json` 可移除该特性
 
-一个 Carpet 设置可使猪灵蛮兵在堡垒遗迹中生成。 这些猪灵蛮兵有概率掉落远古残骸。
+一个 Carpet 设置可使猪灵蛮兵在堡垒遗迹中生成。这些猪灵蛮兵有概率掉落远古残骸。
 
 ---
 
@@ -182,7 +181,7 @@ _其中铜、红石和青金石需要使用对应的方块。_
 
 #### 盛开的杜鹃花丛掉落孢子花
 
-提供_孢子花_
+提&#x4F9B;_&#x5B62;子花_
 
 通过在数据包中删除 `skyblock/data/minecraft/loot_table/blocks/flowering_azaliea_leaves.json` 可移除该特性
 
@@ -352,8 +351,7 @@ _其中铜、红石和青金石需要使用对应的方块。_
 
 完成奖励 _沙丘盔甲纹饰锻造模板_
 
-必须按照[此处](http://zh.minecraft.wiki/w/%E6%B2%99%E6%BC%A0%E7%A5%9E%E6%AE%BF/%E7%BB%93%E6%9E%84)所述的结构，建造一个完全一致的沙漠神殿复制品。
-该结构可以面向任意方向。 只需满足从蓝色陶瓦层到顶部之间的结构要求即可。
+必须按照[此处](http://zh.minecraft.wiki/w/%E6%B2%99%E6%BC%A0%E7%A5%9E%E6%AE%BF/%E7%BB%93%E6%9E%84)所述的结构，建造一个完全一致的沙漠神殿复制品。该结构可以面向任意方向。只需满足从蓝色陶瓦层到顶部之间的结构要求即可。
 
 当一只尸壳在沙漠神殿中央的蓝色陶瓦上被击杀时，将授予该进度。
 
