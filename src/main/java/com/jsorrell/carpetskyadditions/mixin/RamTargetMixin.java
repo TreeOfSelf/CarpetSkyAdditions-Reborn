@@ -68,7 +68,7 @@ public abstract class RamTargetMixin<E extends PathfinderMob> extends Behavior<E
                                 level, wartPos, new ItemStack(Items.NETHER_WART, level.getRandom().nextInt(2) + 1));
                     }
                     level.gameEvent(rammer, GameEvent.BLOCK_DESTROY, wartPos);
-                    level.playSound(null, wartPos, SoundEvents.WART_BLOCK_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
+                    level.playSound(null, wartPos, SoundEvents.WART_BLOCK.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0f, 1.0f);
                 }
                 finishRam(level, rammer);
                 ci.cancel();

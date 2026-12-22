@@ -39,7 +39,7 @@ public abstract class CoralSpreader {
             double continentalness = randomState.sampleBlockValueUncached(noiseRouter.continents(), pos.getX(), pos.getY(), pos.getZ());
             double squaredDifference =
                     (Mth.square(temp - TARGET_TEMP) + Mth.square(continentalness - TARGET_CONTINENTALNESS));
-            return Mth.clamp(1 - squaredDifference, 0, 1);
+            return Math.clamp(1 - squaredDifference, 0, 1);
         }
         return 0.5;
     }

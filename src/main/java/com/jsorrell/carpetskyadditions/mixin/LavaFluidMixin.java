@@ -36,7 +36,7 @@ public class LavaFluidMixin {
                     level.playSound(
                             null,
                             pos,
-                            SoundEvents.AMETHYST_BLOCK_PLACE,
+                            net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState().getSounds(level).placeSound().orElseThrow().value(),
                             SoundSource.BLOCKS,
                             1.0f,
                             0.5f + level.getRandom().nextFloat() * 1.2f);

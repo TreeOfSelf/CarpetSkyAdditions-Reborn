@@ -5,16 +5,19 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import java.util.Optional;
+import java.util.Set;
 
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
-public record SkyAdditionsLootItemEntityPropertyCondition(Optional<EntityPredicate> predicate, LootContext.EntityTarget entityTarget) implements LootItemCondition {
+public record SkyAdditionsLootItemEntityPropertyCondition(Optional<EntityPredicate> predicate, LootContext.EntityTarget entityTarget) implements LootItemCondition.ContextUser {
 
    public static final MapCodec<SkyAdditionsLootItemEntityPropertyCondition> CODEC = RecordCodecBuilder.mapCodec(
 		instance -> instance.group(
@@ -25,10 +28,17 @@ public record SkyAdditionsLootItemEntityPropertyCondition(Optional<EntityPredica
 	);
 
     @Override
-    @SuppressWarnings("unchecked")
-    public @NotNull MapCodec<? extends LootItemCondition> codec() {
-        return (MapCodec<? extends LootItemCondition>) (MapCodec<?>) CODEC;
+    public @NotNull MapCodec<SkyAdditionsLootItemEntityPropertyCondition> codec() {
+        return CODEC;
     }
+
+    @Override
+    public Set<ContextKey<?>> requiredContextParams() {
+        return Set.of(LootContextParams.THIS_ENTITY, LootContextParams.ORIGIN);
+    }
+
+    @Override
+    public void validate(ValidationContext context) {}
 
     public boolean test(LootContext lootContext) {
         Entity entity = lootContext.getOptional(LootContextParams.THIS_ENTITY);
