@@ -385,6 +385,30 @@
           }
         ]
       }
+    },
+    "has_icicle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:icicle"
+            ]
+          }
+        ]
+      }
+    },
+    "has_ice_crystal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:ice_crystal"
+            ]
+          }
+        ]
+      }
     }
   }
 }

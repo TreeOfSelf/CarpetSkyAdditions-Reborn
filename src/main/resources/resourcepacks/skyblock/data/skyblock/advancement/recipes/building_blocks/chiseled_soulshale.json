@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "skyblock:chiseled_soulshale"
+    ]
+  },
+  "criteria": {
+    "has_echo_shard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:echo_shard"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "skyblock:chiseled_soulshale"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_echo_shard",
+      "has_the_recipe"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
