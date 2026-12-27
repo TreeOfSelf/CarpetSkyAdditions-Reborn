@@ -48,11 +48,11 @@ public class AncientPortalSoulshale {
     private record PortalKey(ResourceKey<Level> dimension, BoundingBox frame) {}
 
     private static class PortalState {
-        final PortalMelody.Progress progress = new PortalMelody.Progress(PortalMelody.ANCIENT_CITY);
+        final PortalMelody.Listener listener = new PortalMelody.Listener(PortalMelody.ANCIENT_CITY);
         long cooldownEnd = Long.MIN_VALUE;
     }
 
-    // Only kept in memory: neither melody progress nor cooldown survives a restart
+    // Only kept in memory: neither played tones nor cooldown survive a restart
     private static final Map<PortalKey, PortalState> PORTALS = new HashMap<>();
     private static final List<Malfunction> ACTIVE = new ArrayList<>();
 
@@ -76,9 +76,7 @@ public class AncientPortalSoulshale {
         long time = level.getGameTime();
         if (time < portal.cooldownEnd) return;
 
-        PortalMelody.Tone tone =
-                new PortalMelody.Tone(state.getValue(NoteBlock.INSTRUMENT), state.getValue(NoteBlock.NOTE));
-        if (portal.progress.play(tone, time)) {
+        if (portal.listener.play(state.getValue(NoteBlock.INSTRUMENT), state.getValue(NoteBlock.NOTE), time)) {
             portal.cooldownEnd = time + COOLDOWN;
             ACTIVE.add(new Malfunction(level, frame, time));
         }
@@ -130,9 +128,19 @@ public class AncientPortalSoulshale {
         return positions;
     }
 
-    /** The portal starting up, failing and collapsing. Only sounds and particles, nothing is damaged. */
+    /**
+     * The portal answering with the melody, starting up, failing and collapsing. Only sounds and particles, nothing is
+     * damaged.
+     */
     private static class Malfunction {
-        private static final int END = 84;
+        private static final List<PortalMelody.Tone> TONES = PortalMelody.ANCIENT_CITY.tones();
+        private static final int TONE_INTERVAL = 4;
+        // The first tone comes one interval after the player's last tone, and the chord one interval after the last tone
+        private static final int CHORD = (TONES.size() + 1) * TONE_INTERVAL;
+        // Lets the chord ring out before the portal starts up
+        private static final int STARTUP = CHORD + 12;
+        private static final int STARTUP_DURATION = 84;
+        private static final int END = STARTUP + STARTUP_DURATION;
 
         private final ServerLevel level;
         private final BoundingBox frame;
@@ -159,6 +167,28 @@ public class AncientPortalSoulshale {
         }
 
         private void runEffects(int age) {
+            if (age < STARTUP) {
+                playMelody(age);
+            } else {
+                runStartupEffects(age - STARTUP);
+            }
+        }
+
+        /** The portal plays the melody back with the exact pitches, and then all the tones at once. */
+        private void playMelody(int age) {
+            if (age == CHORD) {
+                TONES.forEach(this::playTone);
+            } else if (0 < age && age < CHORD && age % TONE_INTERVAL == 0) {
+                playTone(TONES.get(age / TONE_INTERVAL - 1));
+            }
+        }
+
+        private void playTone(PortalMelody.Tone tone) {
+            // The same volume as a Note Block
+            sound(SoundEvents.NOTE_BLOCK_HARP.value(), 3, tone.pitch());
+        }
+
+        private void runStartupEffects(int age) {
             if (age <= 20 && age % 5 == 0) soulsAlongFrame();
             switch (age) {
                 case 0 -> sound(SoundEvents.SCULK_SHRIEKER_SHRIEK, 2, 1);
@@ -178,7 +208,7 @@ public class AncientPortalSoulshale {
                     sound(SoundEvents.GENERIC_EXPLODE.value(), 0.6f, 0.5f);
                     particles(ParticleTypes.EXPLOSION, center, 3, new Vec3(0.5, 0.5, 0.5), 0);
                 }
-                case END -> ejectSoulshale();
+                case STARTUP_DURATION -> ejectSoulshale();
                 default -> {}
             }
         }
