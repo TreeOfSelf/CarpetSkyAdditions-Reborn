@@ -74,6 +74,16 @@ Sweet Berries crafted with Glow Ink Sacs give Glow Berries.
 
 ---
 
+#### Chiseled Soulshale Craftable
+
+Provides *Chiseled Soulshale*
+
+Disable by deleting ```skyblock/data/skyblock/recipe/chiseled_soulshale.json```
+
+4 Chiseled Deepslate around an Echo Shard give 4 Chiseled Soulshale.
+
+---
+
 #### Spider Jockeys Drop Cobwebs
 
 Provides *Cobwebs*
