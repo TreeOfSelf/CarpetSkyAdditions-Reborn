@@ -282,6 +282,10 @@ public class SkyAdditionsSettings {
 
     @Rule(categories = FEATURE)
     @SkyAdditionsSetting("true")
+    public static boolean spreadingIceCrystals = false;
+
+    @Rule(categories = FEATURE)
+    @SkyAdditionsSetting("true")
     public static boolean spreadingCoral = false;
 
     /* Wandering Trader Spawn Chance */

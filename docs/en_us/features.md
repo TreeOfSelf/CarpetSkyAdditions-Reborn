@@ -389,6 +389,28 @@ This allows farming and heavier use of them.
 
 ---
 
+#### Ice Crystals Can Spread
+
+Provides additional *Ice Crystals*
+
+Disable with ```/carpetskyadditions removeDefault spreadingIceCrystals```
+
+When an Ice Crystal is attached to Packed Ice at light level 4 or lower, it can spread to nearby air blocks.
+Both block light and sky light count, and sky light counts as full daylight even at night,
+so keep the area covered and away from torches.
+Ice Crystals emit light level 4 themselves, which doesn't stop them from spreading.
+
+It only spreads to blocks which match the same conditions: the new Ice Crystal needs Packed Ice on at least one side
+to attach to, and light level 4 or lower.
+It can spread to a location up to 4 blocks away horizontally and 2 vertically.
+Closer blocks are more likely.
+It can only spread to locations with fewer than 8 Ice Crystals in a 9x5x9 area around.
+
+In SkyBlock worlds, Ice Crystals can otherwise only be bought from the Wandering Trader.
+This makes them renewable without relying on trades.
+
+---
+
 #### Coral can Spread to Calcite
 
 Provides additional *Coral Blocks*

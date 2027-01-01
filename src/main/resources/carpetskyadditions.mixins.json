@@ -27,6 +27,7 @@
     "EnderMan_EndermanTakeBlockGoalMixin",
     "FallingBlockEntityMixin",
     "FoxMixin",
+    "IceCrystalBlockMixin",
     "JigsawStructureAccessor",
     "LavaFluidMixin",
     "LightningBoltMixin",
