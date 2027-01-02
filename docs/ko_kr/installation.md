@@ -89,6 +89,3 @@ Only takes effect when `enableDatapackByDefault` is `true`
 _Defaults to true_
 
 When `true`, the default SkyBlock settings are enabled when first starting a world with `SkyBlock` generation.
-Other worlds are left alone: no `carpetskyadditions.conf` is written for them, and every rule keeps its Carpet default (off).
-Changes made in an existing world are kept. When an update adds new SkyBlock settings, they are turned on once the next time the world starts. Turning them off again sticks.
-The world's `carpetskyadditions_known_settings.txt` lists the settings it was already given.
