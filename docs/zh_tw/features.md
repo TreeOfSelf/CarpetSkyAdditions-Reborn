@@ -280,11 +280,8 @@ The tune is eight tones played one after the other, all with the Harp instrument
 | 8    | A<sub>4</sub>  | 15   |
 
 _Uses_ is how many times a newly placed Note Block must be used to tune it.
-A Note Block plays Harp on top of blocks without their own instrument, such as Dirt.
-Stone does not work, since it gives a Bass Drum.
 
-The whole tune must be played within 15 seconds. The portal only listens to the last eight tones, so after a wrong
-tone, just play the tune again from the beginning. Both hitting the Note Blocks and powering them with redstone works.
+The whole tune must be played within 15 seconds.
 
 The portal ignores all tones for 60 seconds after it has malfunctioned.
 
