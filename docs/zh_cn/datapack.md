@@ -155,21 +155,21 @@ _其中铜、红石和青金石需要使用对应的方块。_
 
 #### 苦力怕在特定结构中掉落对应唱片或唱片残片
 
-Provides the music discs _Pigstep_, _otherside_, _5_, _Precipice_, _Creator_, _Bounce_, and _Flurry_
+提供音乐唱片 _Pigstep_、_otherside_、_5_、_Precipice_、_Creator_、_Bounce_ 和 _Flurry_
 
 通过在数据包中删除 `skyblock/data/minecraft/loot_table/entities/creeper.json` 可移除该特性
 
-When Creepers are killed by Skeletons in the Bastions, they can drop the Music Disc Pigstep.
+当苦力怕在堡垒遗迹中被骷髅击杀时，有概率掉落音乐唱片 Pigstep。
 
-When Creepers are killed by Skeletons in the Strongholds, they can drop the Music Disc otherside.
+当苦力怕在要塞中被骷髅击杀时，有概率掉落音乐唱片 otherside。
 
 当苦力怕在远古城市中被骷髅击杀时，有概率掉落唱片碎片 5。
 
-When Creepers are killed by Skeletons in the Trial Chambers, they can drop the Music Disc Precipice or Music Disc Creator.
+当苦力怕在试炼密室中被骷髅击杀时，有概率掉落音乐唱片 Precipice 或 Creator。
 
-When Creepers are killed by Skeletons in a Mineshaft inside Sulfur Caves, they can drop Music Disc Bounce.
+当苦力怕在硫黄洞穴里的废弃矿井中被骷髅击杀时，有概率掉落音乐唱片 Bounce。
 
-When Creepers are killed by Skeletons in an Igloo, they can drop Music Disc Flurry.
+当苦力怕在雪屋内被骷髅击杀时，有概率掉落音乐唱片 Flurry。
 
 ---
 
@@ -311,8 +311,8 @@ When Creepers are killed by Skeletons in an Igloo, they can drop Music Disc Flur
 - 潮涌核心
 - 龙蛋
 - 所有变种的铜灯
-- Firefly Bush
-- Ice Crystal
+- 萤火虫灌木丛
+- 冰晶
 
 ---
 
@@ -349,7 +349,7 @@ When Creepers are killed by Skeletons in an Igloo, they can drop Music Disc Flur
 
 在唱片机中播放所有音乐唱片后授予该进度。
 
-Music discs must be clicked onto a Jukebox, not by hopper.
+音乐唱片必须手动点击放入唱片机中，而不能通过漏斗放入。
 
 ---
 
