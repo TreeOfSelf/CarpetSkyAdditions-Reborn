@@ -402,7 +402,7 @@ _调音次数_ 是指对新放置的音符盒进行调音所需的使用次数�
 
 提供 _熔岩_
 
-通过指令`/carpetskyadditions setDefault lavaFromWanderingTrader true`启用该特性
+通过指令 `/carpetskyadditions setDefault lavaFromWanderingTrader true` 启用该特性
 
 \*\*\* 默认禁用 - 取而代之的是通过村庄英雄的礼物来获取熔岩 \*\*\*
 
@@ -448,7 +448,7 @@ _调音次数_ 是指对新放置的音符盒进行调音所需的使用次数�
 
 ### Carpet 特性
 
-默认状态下安装也会启用以下`fabric-carpet`的特性：
+默认状态下安装也会启用以下 `fabric-carpet` 的特性：
 
 - 启用 [`renewableSponges`](https://github.com/gnembon/fabric-carpet/wiki/Current-Available-Settings#renewablesponges) 选项以再生海绵。
   - 运行指令 `/carpet removeDefault renewableSponges` 可禁用该特性
