@@ -8,9 +8,9 @@
 
 如果你想要最难的挑战，请启用数据包 `"carpetskyadditions/skyblock_no_tree"`，这样开局将只有一个平台，没有任何树。
 
-`skyblock_acacia` and `skyblock_no_tree` must be placed above `skyblock` in the datapack list, and they cannot be used at the same time.
+`skyblock_acacia` 和 `skyblock_no_tree` 必须放在数据包列表中的 `skyblock` 上面，不能同时使用。
 
-The datapack `"carpetskyadditions/skyblock_mmh"` adds More Mob Heads (Vanilla Tweaks) and can be enabled together with any of the other datapacks, in any order.
+数据包 `carpetskyadditions/skyblock_mmh` 添加了 Vanilla Tweaks 的 More Mob Heads（更多生物头颅）功能，可与其他任意数据包同时启用，且不受加载顺序限制。
 
 ## 单人游戏
 
@@ -20,7 +20,7 @@ The datapack `"carpetskyadditions/skyblock_mmh"` adds More Mob Heads (Vanilla Tw
 - 启动 Minecraft 并选择 `创建新的世界`
 - 将允许命令设置为 `开`，以便你能够启用/禁用模组功能
 - 启用数据包 `carpetskyadditions/skyblock`
-- Optionally enable the Datapack `carpetskyadditions/skyblock_acacia` for an Acacia Tree start, or `carpetskyadditions/skyblock_no_tree` for a start without a tree (only one of them), placed above `carpetskyadditions/skyblock` (or check out any of the other datapacks)
+- 可选启用数据包 `carpetskyadditions/skyblock_acacia` 以金合欢树开局，或 `carpetskyadditions/skyblock_no_tree` 以无树开局（二选一），并将其置于 `carpetskyadditions/skyblock` 上方（也可查看其他数据包）
 - 选择 `世界类型：空岛`
 - 创建世界
 
@@ -36,7 +36,7 @@ The datapack `"carpetskyadditions/skyblock_mmh"` adds More Mob Heads (Vanilla Tw
 - 打开配置文件 `server.properties`
 - 将 `level-type=minecraft\:normal`（世界生成类型：默认）修改为 `level-type=carpetskyadditions\:skyblock`（世界生成类型：空岛）
 - 将 `carpetskyadditions:skyblock` 从 `initial-disabled-packs` 移动到 `initial-enabled-packs`
-- Optionally move `carpetskyadditions\:skyblock_acacia` (for an Acacia Tree start) or `carpetskyadditions\:skyblock_no_tree` (for a start without a tree), or any other additional packs, from `initial-disabled-packs` to `initial-enabled-packs`. List `carpetskyadditions\:skyblock` before the variant in `initial-enabled-packs`
+- 可选将 `carpetskyadditions\:skyblock_acacia`（金合欢树开局）、`carpetskyadditions\:skyblock_no_tree`（无树开局）或其他附加数据包从 `initial-disabled-packs` 移至 `initial-enabled-packs`。在 `initial-enabled-packs` 中，确保 `carpetskyadditions\:skyblock` 位于变体数据包之前
 - 启动服务器
 
 ## 配置
@@ -61,9 +61,9 @@ _默认值为 false_
 
 ### `enableMoreMobHeadsByDefault`
 
-_Defaults to false_
+_默认值为 false_
 
-When `true`, the `skyblock_mmh` datapack is enabled by default when creating a new world. Works with or without the `skyblock` datapack.
+当设为 `true` 时，在创建新世界时将默认启用 `skyblock_mmh` 数据包。不论是否使用 `skyblock` 数据包。
 
 ---
 
@@ -71,8 +71,7 @@ When `true`, the `skyblock_mmh` datapack is enabled by default when creating a n
 
 _默认值为 OAK_
 
-当设置为 `ACACIA` 时，在创建新世界时也会默认启用 `skyblock_acacia` 数据包。
-When set to `NO_TREE`, the `skyblock_no_tree` datapack is enabled in the same way.
+当设置为 `ACACIA` 时，在创建新世界时也会默认启用 `skyblock_acacia` 数据包。当设置为 `NO_TREE` 时，`skyblock_no_tree` 数据包以同样方式启用。
 
 仅在 `enableDatapackByDefault` 为 `true` 时生效
 
@@ -82,4 +81,4 @@ When set to `NO_TREE`, the `skyblock_no_tree` datapack is enabled in the same wa
 
 _默认值为 true_
 
-When `true`, the default SkyBlock settings are enabled when first starting a world with `SkyBlock` generation.
+当设为 `true` 时，在首次使用 `空岛` 生成方式创建世界时，将启用默认的空岛设置。
