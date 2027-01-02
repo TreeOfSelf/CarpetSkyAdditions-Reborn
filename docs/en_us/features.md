@@ -250,7 +250,7 @@ Bats and Dolphins drop an Echo Shard when killed by a Warden's Sonic Boom attack
 
 ---
 
-#### Ancient City Portals Malfunction
+#### Ancient City Portals Produce Chiseled Soulshale
 
 Provides *Chiseled Soulshale*
 
