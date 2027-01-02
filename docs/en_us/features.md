@@ -397,8 +397,6 @@ New Ice Crystals must also be attached to Packed Ice at a light level of 4 or lo
 
 The maximum spreading distance is 4 blocks horizontally and 2 blocks vertically, with closer blocks more likely to be selected. The target location must have fewer than 8 Ice Crystals within a surrounding 9x5x9 area.
 
-This makes Ice Crystals renewable without relying on Wandering Trader trades.
-
 ---
 
 #### Coral can Spread to Calcite
