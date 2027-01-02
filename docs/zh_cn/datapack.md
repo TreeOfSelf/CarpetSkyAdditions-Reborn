@@ -75,16 +75,6 @@
 
 ---
 
-#### 可合成雕纹灵魂页岩
-
-提供 _雕纹灵魂页岩_
-
-通过在数据包中删除 `skyblock/data/skyblock/recipe/chiseled_soulshale.json` 可移除该特性
-
-将 4 个雕纹深板岩围绕回响碎片摆放，可合成 4 个雕纹灵魂页岩。
-
----
-
 #### 蜘蛛骑士掉落蜘蛛网
 
 提供 _蜘蛛网_
@@ -165,7 +155,7 @@ _其中铜、红石和青金石需要使用对应的方块。_
 
 #### 苦力怕在特定结构中掉落对应唱片或唱片残片
 
-提供音乐唱片 _Pigstep_、_otherside_、_5_、_Precipice_、_Creator_ 和 _Flurry_
+Provides the music discs _Pigstep_, _otherside_, _5_, _Precipice_, _Creator_, _Bounce_, and _Flurry_
 
 通过在数据包中删除 `skyblock/data/minecraft/loot_table/entities/creeper.json` 可移除该特性
 
@@ -177,7 +167,9 @@ _其中铜、红石和青金石需要使用对应的方块。_
 
 当苦力怕在试炼密室中被骷髅击杀时，有概率掉落音乐唱片 Precipice 或 Creator。
 
-当苦力怕在雪屋内被骷髅击杀时，有概率掉落音乐唱片 Flurry。
+When Creepers are killed by Skeletons in a Mineshaft inside Sulfur Caves, they can drop Disc Bounce.
+
+When Creepers are killed by Skeletons in an Igloo, they can drop Disc Flurry.
 
 ---
 
@@ -319,6 +311,8 @@ _其中铜、红石和青金石需要使用对应的方块。_
 - 潮涌核心
 - 龙蛋
 - 所有变种的铜灯
+- Firefly Bush
+- Ice Crystal
 
 ---
 
@@ -355,7 +349,7 @@ _其中铜、红石和青金石需要使用对应的方块。_
 
 在唱片机中播放所有音乐唱片后授予该进度。
 
-音乐唱片必须手动点击放入唱片机中，而不能通过漏斗放入。
+Music discs must be clicked onto a Jukebox, not by hopper.
 
 ---
 
