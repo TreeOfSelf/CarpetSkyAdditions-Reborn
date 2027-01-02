@@ -76,6 +76,16 @@ Sweet Berries crafted with Glow Ink Sacs give Glow Berries.
 
 ---
 
+#### Chiseled Soulshale Craftable
+
+Provides _Chiseled Soulshale_
+
+Disable by deleting `skyblock/data/skyblock/recipe/chiseled_soulshale.json`
+
+4 Chiseled Deepslate around an Echo Shard give 4 Chiseled Soulshale.
+
+---
+
 #### Spider Jockeys Drop Cobwebs
 
 Provides _Cobwebs_
@@ -156,7 +166,7 @@ Piglins will rarely give Gilded Blackstone when bartering.
 
 #### Creepers Drop Structure Specific Music Discs or Fragments in those Structures
 
-Provides the music discs _Pigstep_, _otherside_, _5_, _Precipice_, and _Creator_
+Provides the music discs _Pigstep_, _otherside_, _5_, _Precipice_, _Creator_, and _Flurry_
 
 Disable by deleting `skyblock/data/minecraft/loot_table/entities/creeper.json`
 
@@ -167,6 +177,8 @@ When Creepers are killed by Skeletons in the Strongholds, they can drop the Musi
 When Creepers are killed by Skeletons in the Ancient Cities, they can drop Disc Fragment 5.
 
 When Creepers are killed by Skeletons in the Trial Chambers, they can drop the Music Discs "Precipice" or "Creator".
+
+When Creepers are killed by Skeletons in Igloos, they can drop the Music Disc "Flurry".
 
 ---
 
