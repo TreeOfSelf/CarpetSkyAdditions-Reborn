@@ -1,5 +1,9 @@
 ## Mod Features
 
+All features are off by default. In a new SkyBlock world, every feature below that says "Disable with `removeDefault`"
+is turned on automatically (see `autoEnableDefaultSettings` in [Installation](installation.md#autoenabledefaultsettings)).
+Features that say "Enable with `setDefault`" stay off until you turn them on.
+
 #### Dead Coral and Coral Fans Erode into Sand
 
 Provides additional _Sand_ and _Red Sand_
@@ -203,11 +207,17 @@ After a time, the saplings will die and turn into Dead Bushes.
 
 #### Dead Bush Rehydrated with Water
 
-Provides _Bushes_
+Provides _Bushes_ and _Red Shrubs_
 
 Disable with `/carpetskyadditions removeDefault doDeadBushToBush`
 
-Using a Water Bottle on a Dead Bush turns it into a Bush.
+Using a Water Bottle on a Dead Bush waters it. The Dead Bush drips for a while and then grows into a Bush.
+The Dead Bush must stand on a block a Bush can grow on, such as Dirt or Grass. On Sand the Water Bottle is not used, and the Dead Bush only gives off smoke.
+A Dead Bush that is already dripping cannot be watered again.
+
+In a Dappled Forest the Dead Bush grows into a Red Shrub instead.
+The biomes are set by the biome tag `#carpetskyadditions:dead_bush_becomes_red_shrub`.
+Disable only the Red Shrubs with `/carpetskyadditions removeDefault doDeadBushToRedShrub`
 
 ---
 
@@ -238,6 +248,45 @@ Provides _Echo Shards_
 Disable with `/carpetskyadditions removeDefault renewableEchoShards`
 
 Bats and Dolphins drop an Echo Shard when killed by a Warden's Sonic Boom attack.
+
+---
+
+#### Ancient City Portals Malfunction
+
+Provides _Chiseled Soulshale_
+
+Disable with `/carpetskyadditions removeDefault doAncientPortalSoulshale`
+
+Play the right tune on Note Blocks in front of an Ancient City portal.
+The portal answers by playing the tune back, tries to start, breaks down, and spits out a Chiseled Soulshale towards the nearest player.
+It lands 4 to 5 blocks from the portal, so build a floor there to keep it from falling into the void.
+
+The Note Blocks must be inside the Ancient City and within 12 blocks of the portal frame.
+The portal frame must be complete.
+
+Apart from that, the placement of the Note Blocks does not matter, only the order they are played in.
+
+The tune is eight tones played one after the other, all with the Harp instrument:
+
+| Tone | Note           | Uses |
+| ---- | -------------- | ---- |
+| 1    | Bb<sub>3</sub> | 4    |
+| 2    | D#<sub>4</sub> | 9    |
+| 3    | G<sub>4</sub>  | 13   |
+| 4    | G#<sub>4</sub> | 14   |
+| 5    | D<sub>4</sub>  | 8    |
+| 6    | C#<sub>4</sub> | 7    |
+| 7    | E<sub>4</sub>  | 10   |
+| 8    | A<sub>4</sub>  | 15   |
+
+_Uses_ is how many times a newly placed Note Block must be used to tune it.
+A Note Block plays Harp on top of blocks without their own instrument, such as Dirt.
+Stone does not work, since it gives a Bass Drum.
+
+The whole tune must be played within 15 seconds. The portal only listens to the last eight tones, so after a wrong
+tone, just play the tune again from the beginning. Both hitting the Note Blocks and powering them with redstone works.
+
+The portal ignores all tones for 60 seconds after it has malfunctioned.
 
 ---
 
@@ -303,7 +352,9 @@ Use a Poisonous Potato on a Spider to convert it to a Cave Spider.
 
 Provides _Camels_
 
-Disable with `/carpetskyadditions removeDefault traderCamels`
+Enable with `/carpetskyadditions setDefault traderCamels true`
+
+\*\*\* Not automatically enabled in SkyBlock — Camels spawn naturally in Desert biomes since Minecraft 1.21.5 \*\*\*
 
 When a Wandering Trader spawns in a Desert or Badlands biome (tag `carpetskyadditions:wandering_trader_spawns_on_camel`),
 it will not have Trader Llamas, but will ride a Camel.
@@ -335,6 +386,28 @@ It can only spread to locations with a maximum of 15 Small Dripleaf blocks (both
 In SkyBlock worlds, Small Dripleaves are normally very limited,
 as they can only be obtained through the Wandering Trader, 10 at a time.
 This allows farming and heavier use of them.
+
+---
+
+#### Ice Crystals Can Spread
+
+Provides additional _Ice Crystals_
+
+Disable with `/carpetskyadditions removeDefault spreadingIceCrystals`
+
+When an Ice Crystal is attached to Packed Ice at light level 4 or lower, it can spread to nearby air blocks.
+Both block light and sky light count, and sky light counts as full daylight even at night,
+so keep the area covered and away from torches.
+Ice Crystals emit light level 4 themselves, which doesn't stop them from spreading.
+
+It only spreads to blocks which match the same conditions: the new Ice Crystal needs Packed Ice on at least one side
+to attach to, and light level 4 or lower.
+It can spread to a location up to 4 blocks away horizontally and 2 vertically.
+Closer blocks are more likely.
+It can only spread to locations with fewer than 8 Ice Crystals in a 9x5x9 area around.
+
+In SkyBlock worlds, Ice Crystals can otherwise only be bought from the Wandering Trader.
+This makes them renewable without relying on trades.
 
 ---
 
@@ -395,7 +468,7 @@ Enable with `/carpetskyadditions setDefault lavaFromWanderingTrader true`
 
 Provides _Breeze Rods_
 
-Disable with `/carpetskyadditions setDefault blazeToBreeze false`
+Disable with `/carpetskyadditions removeDefault blazeToBreeze`
 
 Blaze mobs turn into Breeze when go from the nether into the overworld.
 This does not affect entities with a custom name tag.
@@ -417,7 +490,7 @@ This is how you obtain the loot from Trial Spawners.
 
 Provides _Creaking Heart_ and _Resin_
 
-Disable with `/carpetskyadditions setDefault paleBlossomCreakingHeart false`
+Disable with `/carpetskyadditions removeDefault paleBlossomCreakingHeart`
 
 If four pale oak saplings are placed close to an open eyeblossom in the pale garden biome,
 there are a 10% chance for the pale oak tree to generate a creaking heart.
