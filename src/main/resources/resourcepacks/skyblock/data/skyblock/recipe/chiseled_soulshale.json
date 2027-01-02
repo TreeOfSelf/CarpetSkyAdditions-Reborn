@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DED",
+    " D "
+  ],
+  "key": {
+    "D": "minecraft:chiseled_deepslate",
+    "E": "minecraft:echo_shard"
+  },
+  "result": {
+    "id": "minecraft:chiseled_soulshale",
+    "count": 4
+  }
+}

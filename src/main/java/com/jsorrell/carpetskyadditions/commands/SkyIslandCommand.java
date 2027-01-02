@@ -8,7 +8,7 @@ import com.jsorrell.carpetskyadditions.gen.feature.SkyAdditionsConfiguredFeature
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
 import com.jsorrell.carpetskyadditions.util.SkyAdditionsText;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
@@ -46,22 +46,22 @@ public class SkyIslandCommand {
         int maxIslandNum = SkyIslandPositionContainer.getNumIslands();
 
         LiteralArgumentBuilder<CommandSourceStack> command = literal("skyisland")
-                .requires(source -> CommandHelper.canUseCommand(source, SkyAdditionsSettings.commandSkyIsland))
+                .requires(CommandHelper.commandPermission(() -> SkyAdditionsSettings.commandSkyIsland))
                 .then(literal("new").executes(c -> newIsland(c.getSource())))
                 .then(literal("join")
-                        .then(argument("num", IntegerArgumentType.integer(1, maxIslandNum))
+                        .then(argument("num", IntegerArgument.integer(1, maxIslandNum))
                                 .executes(c -> joinIsland(
                                         c.getSource(),
                                         c.getSource().getPlayerOrException(),
-                                        IntegerArgumentType.getInteger(c, "num")))
+                                        IntegerArgument.getInteger(c, "num")))
                                 .then(argument("player", EntityArgument.player())
                                         .executes(c -> joinIsland(
                                                 c.getSource(),
                                                 EntityArgument.getPlayer(c, "player"),
-                                                IntegerArgumentType.getInteger(c, "num"))))))
+                                                IntegerArgument.getInteger(c, "num"))))))
                 .then(literal("locate")
-                        .then(argument("num", IntegerArgumentType.integer(1, maxIslandNum))
-                                .executes(c -> locateIsland(c.getSource(), IntegerArgumentType.getInteger(c, "num")))));
+                        .then(argument("num", IntegerArgument.integer(1, maxIslandNum))
+                                .executes(c -> locateIsland(c.getSource(), IntegerArgument.getInteger(c, "num")))));
 
         dispatcher.register(command);
     }

@@ -28,12 +28,12 @@ public class DeepslateConversionHelper {
     }
 
     protected static double chanceFromDurationMultiplier(double mult) {
-        return Mth.clamp(2.0 * mult, 0, 1);
+        return Math.clamp(2.0 * mult, 0, 1);
     }
 
     public static double getSplashConversionChance(double distance) {
         // vanilla calculation -- don't change
-        double mult = Mth.clamp(1.0 - distance / 4.0, 0, 1);
+        double mult = Math.clamp(1.0 - distance / 4.0, 0, 1);
 
         return chanceFromDurationMultiplier(mult);
     }

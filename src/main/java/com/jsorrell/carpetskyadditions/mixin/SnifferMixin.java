@@ -76,6 +76,11 @@ public abstract class SnifferMixin extends Animal {
     protected abstract Stream<GlobalPos> getExploredPositions();
 
     @Unique
+    private static boolean hasPieces(net.minecraft.world.level.levelgen.structure.StructureStart start) {
+        return start != null && !start.getPieces().isEmpty();
+    }
+
+    @Unique
     private Optional<Function<RandomSource, ResourceKey<LootTable>>> getLootTable(BlockPos diggedBlockPos) {
         BlockState diggedBlockState = level().getBlockState(diggedBlockPos);
         Map<ResourceKey<Structure>, Function<RandomSource, ResourceKey<LootTable>>> map =
@@ -84,10 +89,9 @@ public abstract class SnifferMixin extends Animal {
         Registry<Structure> structureRegistry = level().registryAccess().lookupOrThrow(Registries.STRUCTURE);
         return map.entrySet().stream()
             .map(e -> {
-                if (((ServerLevel) level())
+                if (hasPieces(((ServerLevel) level())
                     .structureManager()
-                    .getStructureWithPieceAt(diggedBlockPos.getX(), diggedBlockPos.getY(), diggedBlockPos.getZ(), structureRegistry.getValue(e.getKey()))
-                    .isValid()) {
+                    .getStructureWithPieceAt(diggedBlockPos.getX(), diggedBlockPos.getY(), diggedBlockPos.getZ(), structureRegistry.getValue(e.getKey())))) {
                     return e.getValue();
                 }
                 return null;

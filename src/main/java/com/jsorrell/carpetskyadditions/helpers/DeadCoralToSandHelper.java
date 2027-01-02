@@ -54,7 +54,7 @@ public class DeadCoralToSandHelper {
         if (random.nextFloat() < BREAK_CHANCE) {
             level.removeBlock(pos, false);
             level.playSound(
-                    null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.5f, 1f);
+                    null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.SAND.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 0.5f, 1f);
             return false;
         }
 
