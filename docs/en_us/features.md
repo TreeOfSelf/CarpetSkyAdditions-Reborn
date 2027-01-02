@@ -1,5 +1,8 @@
 ## Mod Features
 
+Features enabled by default can be disabled using `removeDefault` (see `autoEnableDefaultSettings` in [Installation](installation.md#autoenabledefaultsettings)).
+All other features must be manually enabled using `setDefault`.
+
 #### Dead Coral and Coral Fans Erode into Sand
 
 Provides additional *Sand* and *Red Sand*
