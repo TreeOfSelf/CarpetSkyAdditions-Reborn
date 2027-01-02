@@ -444,7 +444,9 @@ Disable with `/carpetskyadditions removeDefault blazeToBreeze`
 
 提供 _试炼密室战利品_
 
-通过指令 `/carpetskyadditions setDefault generateTrialChambers false` 可禁用生成
+This feature is always enabled and has no dedicated rule.
+
+Disable Trial Chamber generation with `/carpetskyadditions setDefault generateTrialChambers false`
 
 在未激活的试炼刷怪笼上使用旋风棒会将其转变为旋风人试炼刷怪笼。这是获取试炼刷怪笼战利品的方式。
 
