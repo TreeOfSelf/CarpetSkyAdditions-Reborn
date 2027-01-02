@@ -370,19 +370,13 @@ Provides additional _Ice Crystals_
 
 Disable with `/carpetskyadditions removeDefault spreadingIceCrystals`
 
-When an Ice Crystal is attached to Packed Ice at light level 4 or lower, it can spread to nearby air blocks.
-Both block light and sky light count, and sky light counts as full daylight even at night,
-so keep the area covered and away from torches.
-Ice Crystals emit light level 4 themselves, which doesn't stop them from spreading.
+Ice Crystals attached to Packed Ice can spread at a light level of 4 or lower. Light emitted by Ice Crystals themselves does not prevent spreading.
 
-It only spreads to blocks which match the same conditions: the new Ice Crystal needs Packed Ice on at least one side
-to attach to, and light level 4 or lower.
-It can spread to a location up to 4 blocks away horizontally and 2 vertically.
-Closer blocks are more likely.
-It can only spread to locations with fewer than 8 Ice Crystals in a 9x5x9 area around.
+New Ice Crystals must also be attached to Packed Ice at a light level of 4 or lower.
 
-In SkyBlock worlds, Ice Crystals can otherwise only be bought from the Wandering Trader.
-This makes them renewable without relying on trades.
+The maximum spreading distance is 4 blocks horizontally and 2 blocks vertically, with closer blocks more likely to be selected. The target location must have fewer than 8 Ice Crystals within a surrounding 9x5x9 area.
+
+This makes Ice Crystals renewable without relying on Wandering Trader trades.
 
 ---
 
