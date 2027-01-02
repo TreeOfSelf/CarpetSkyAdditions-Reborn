@@ -158,17 +158,17 @@ Provides the music discs *Pigstep*, *otherside*, *5*, *Precipice*, *Creator*, *B
 
 Disable by deleting ```skyblock/data/minecraft/loot_table/entities/creeper.json```
 
-When Creepers are killed by Skeletons in the Bastions, they can drop the Music Disc "Pigstep".
+When Creepers are killed by Skeletons in the Bastions, they can drop the Music Disc Pigstep.
 
-When Creepers are killed by Skeletons in the Strongholds, they can drop the Music Disc "otherside".
+When Creepers are killed by Skeletons in the Strongholds, they can drop the Music Disc otherside.
 
 When Creepers are killed by Skeletons in the Ancient Cities, they can drop Disc Fragment 5.
 
-When Creepers are killed by Skeletons in the Trial Chambers, they can drop the Music Discs "Precipice" or "Creator".
+When Creepers are killed by Skeletons in the Trial Chambers, they can drop the Music Disc Precipice or Music Disc Creator.
 
-When Creepers are killed by Skeletons in a Mineshaft inside Sulfur Caves, they can drop Disc Bounce.
+When Creepers are killed by Skeletons in a Mineshaft inside Sulfur Caves, they can drop Music Disc Bounce.
 
-When Creepers are killed by Skeletons in an Igloo, they can drop Disc Flurry.
+When Creepers are killed by Skeletons in an Igloo, they can drop Music Disc Flurry.
 
 ---
 

@@ -76,16 +76,6 @@ Sweet Berries crafted with Glow Ink Sacs give Glow Berries.
 
 ---
 
-#### Chiseled Soulshale Craftable
-
-Provides _Chiseled Soulshale_
-
-Disable by deleting `skyblock/data/skyblock/recipe/chiseled_soulshale.json`
-
-4 Chiseled Deepslate around an Echo Shard give 4 Chiseled Soulshale.
-
----
-
 #### Spider Jockeys Drop Cobwebs
 
 Provides _Cobwebs_
@@ -166,19 +156,21 @@ Piglins will rarely give Gilded Blackstone when bartering.
 
 #### Creepers Drop Structure Specific Music Discs or Fragments in those Structures
 
-Provides the music discs _Pigstep_, _otherside_, _5_, _Precipice_, _Creator_, and _Flurry_
+Provides the music discs _Pigstep_, _otherside_, _5_, _Precipice_, _Creator_, _Bounce_, and _Flurry_
 
 Disable by deleting `skyblock/data/minecraft/loot_table/entities/creeper.json`
 
-When Creepers are killed by Skeletons in the Bastions, they can drop the Music Disc "Pigstep".
+When Creepers are killed by Skeletons in the Bastions, they can drop the Music Disc Pigstep.
 
-When Creepers are killed by Skeletons in the Strongholds, they can drop the Music Disc "otherside".
+When Creepers are killed by Skeletons in the Strongholds, they can drop the Music Disc otherside.
 
 When Creepers are killed by Skeletons in the Ancient Cities, they can drop Disc Fragment 5.
 
-When Creepers are killed by Skeletons in the Trial Chambers, they can drop the Music Discs "Precipice" or "Creator".
+When Creepers are killed by Skeletons in the Trial Chambers, they can drop the Music Disc Precipice or Music Disc Creator.
 
-When Creepers are killed by Skeletons in Igloos, they can drop the Music Disc "Flurry".
+When Creepers are killed by Skeletons in a Mineshaft inside Sulfur Caves, they can drop Music Disc Bounce.
+
+When Creepers are killed by Skeletons in an Igloo, they can drop Music Disc Flurry.
 
 ---
 
@@ -323,6 +315,8 @@ Granted upon obtaining all Light Sources in the following list:
 - Conduit
 - Dragon Egg
 - All variants of Copper Bulb
+- Firefly Bush
+- Ice Crystal
 
 ---
 
@@ -359,7 +353,7 @@ Completing rewards _Silence Armor Trim Smithing Template_
 
 Granted upon playing all music discs in a Jukebox.
 
-Music discs must be clicked onto a Jukebox, not hoppered in.
+Music discs must be clicked onto a Jukebox, not by hopper.
 
 ---
 

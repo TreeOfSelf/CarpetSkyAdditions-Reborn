@@ -1,5 +1,7 @@
 ## 模组特性
 
+默认启用的特性可通过 `removeDefault` 禁用（参见[安装](installation.md#autoenabledefaultsettings)中的 `autoEnableDefaultSettings`）。其余特性需通过 `setDefault` 手动启用。
+
 #### 失活的珊瑚和失活的珊瑚扇可以冲蚀成沙
 
 提供额外的 _沙子_ 与 _红沙_
@@ -10,7 +12,7 @@
 
 珊瑚在生成沙子后有 3% 的概率会破坏。
 
-无限自动化农场是可行的，并不复杂。
+可以实现全自动无限生产，但搭建这样的农场并不容易。
 
 添加此特性是因为：
 
@@ -70,13 +72,13 @@
 
 ---
 
-#### 流浪商人出售高花
+#### 流浪商人出售大型花
 
-提供 _高花_
+提供 _大型花_
 
 通过指令 `/carpetskyadditions removeDefault tallFlowersFromWanderingTrader` 可禁用该特性
 
-高花的交易机制模仿了基岩版的机制。
+大型花的交易机制模仿了基岩版的机制。
 
 ##### 追加的一级交易内容
 
@@ -195,11 +197,13 @@
 
 #### 枯萎的灌木可用水重新滋润
 
-提供 _灌木丛_
+提供 _灌木丛_ 和 _红灌木_
 
 通过指令 `/carpetskyadditions removeDefault doDeadBushToBush` 可禁用该特性
 
-对枯萎的灌木使用水瓶会将其转变为灌木丛。
+对枯萎的灌木使用水瓶可以为其浇水。枯萎的灌木会滴水一段时间，随后长成灌木丛。枯萎的灌木必须位于能够生长灌木丛的方块上，如泥土或草方块。若枯萎的灌木被放置于沙子上，则不会消耗水瓶，且枯萎的灌木只会冒出烟雾。正在滴水的枯萎的灌木无法再次浇水。
+
+在斑驳森林中，枯萎的灌木会长成红灌木。适用的生物群系由生物群系标签 `#carpetskyadditions:dead_bush_becomes_red_shrub` 指定。通过指令 `/carpetskyadditions removeDefault doDeadBushToRedShrub` 可禁用该特性
 
 ---
 
@@ -230,6 +234,39 @@
 通过指令 `/carpetskyadditions removeDefault renewableEchoShards` 可禁用该特性
 
 蝙蝠和海豚在被监守者释放的音爆杀死时会掉落回响碎片。
+
+---
+
+#### 远古城市传送门生成雕纹灵魂页岩
+
+提供 _雕纹灵魂页岩_
+
+通过指令 `/carpetskyadditions removeDefault doAncientPortalSoulshale` 可禁用该特性
+
+在远古城市的传送门前使用音符盒演奏正确的旋律。传送门会重复播放该旋律作为回应，随后尝试启动，但因发生故障而向最近的玩家弹出一个雕纹灵魂页岩。它会落在距离传送门 4 至 5 格的位置，因此请在该处搭建平台，防止其掉入虚空。
+
+音符盒必须位于远古城市内，且距离传送门框架不超过12格。传送门框架必须完整。
+
+除此之外，音符盒的摆放位置并不重要，只有演奏顺序会产生影响。
+
+该旋律由依次演奏的八个音符组成，均使用竖琴音色：
+
+| 顺序 | 音符             | 调音次数 |
+| -- | -------------- | ---- |
+| 1  | Bb<sub>3</sub> | 4    |
+| 2  | D#<sub>4</sub> | 9    |
+| 3  | G<sub>4</sub>  | 13   |
+| 4  | G#<sub>4</sub> | 14   |
+| 5  | D<sub>4</sub>  | 8    |
+| 6  | C#<sub>4</sub> | 7    |
+| 7  | E<sub>4</sub>  | 10   |
+| 8  | A<sub>4</sub>  | 15   |
+
+_调音次数_ 是指对新放置的音符盒进行调音所需的使用次数。
+
+整段旋律必须在 15 秒内演奏完毕。
+
+传送门发生故障后的 60 秒内不会再对任何音符响应。
 
 ---
 
@@ -290,7 +327,9 @@
 
 提供 _骆驼_
 
-通过指令 `/carpetskyadditions removeDefault traderCamels` 可禁用该特性
+通过指令 `/carpetskyadditions setDefault traderCamels true` 可启用该特性
+
+\*\*\* 空岛模式下默认不启用——自 Minecraft 1.21.5 起，骆驼可在沙漠生物群系中自然生成。\*\*\*
 
 当流浪商人在沙漠或恶地生物群系中生成时（标签 `carpetskyadditions:wandering_trader_spawns_on_camel`），
 将不会携带商队羊驼，而是会骑乘一只骆驼。
@@ -314,6 +353,20 @@
 它只会向满足相同条件的方块扩散。水平方向最远可扩散 5 格，垂直方向最远 2 格。距离越近的方块概率越高。在其周围 5x2x5 的范围内（上下两半均计数），最多只能存在 15 个小型垂滴叶方块。
 
 在空岛世界中，小型垂滴叶通常非常稀缺，因为它们只能通过流浪商人一次获得 10 个。该机制允许对其进行农场化和更频繁的使用。
+
+---
+
+#### 冰晶可以扩散
+
+提供额外的 _冰晶_
+
+通过指令 `/carpetskyadditions removeDefault spreadingIceCrystals` 可禁用该特性
+
+当光照等级不超过 4 时，附着在浮冰上的冰晶可以向周围扩散。冰晶自身发出的光不会阻碍扩散。
+
+新生成的冰晶也必须附着在浮冰上，且光照等级不超过 4。
+
+最大扩散距离为水平 4 格、垂直 2 格，距离越近，扩散概率越高。目标位置周围 9x5x9 范围内的冰晶数量必须少于 8 个。
 
 ---
 
@@ -349,7 +402,7 @@
 
 提供 _熔岩_
 
-通过指令`/carpetskyadditions setDefault lavaFromWanderingTrader true`启用该特性
+通过指令 `/carpetskyadditions setDefault lavaFromWanderingTrader true` 启用该特性
 
 \*\*\* 默认禁用 - 取而代之的是通过村庄英雄的礼物来获取熔岩 \*\*\*
 
@@ -365,7 +418,7 @@
 
 提供 _旋风棒_
 
-通过指令 `/carpetskyadditions setDefault blazeToBreeze false` 可禁用该特性
+通过指令 `/carpetskyadditions removeDefault blazeToBreeze` 可禁用该特性
 
 烈焰人从下界进入主世界时会转变为旋风人。带有自定义名称标签的实体不受影响。
 
@@ -375,7 +428,9 @@
 
 提供 _试炼密室战利品_
 
-通过指令 `/carpetskyadditions setDefault generateTrialChambers false` 可禁用生成
+该特性始终启用，且没有独立的控制规则。
+
+通过指令 `/carpetskyadditions setDefault generateTrialChambers false` 可禁用试炼密室的生成
 
 在未激活的试炼刷怪笼上使用旋风棒会将其转变为旋风人试炼刷怪笼。这是获取试炼刷怪笼战利品的方式。
 
@@ -385,7 +440,7 @@
 
 提供 _嘎吱之心_ 和 _树脂_
 
-通过指令 `/carpetskyadditions setDefault paleBlossomCreakingHeart false` 可禁用该特性
+通过指令 `/carpetskyadditions removeDefault paleBlossomCreakingHeart` 可禁用该特性
 
 如果在苍白之园生物群系中，将四个苍白橡树树苗放置在一朵开启的眼眸花附近，苍白橡树有 10% 的概率生成一个嘎吱之心。
 
@@ -393,7 +448,7 @@
 
 ### Carpet 特性
 
-默认状态下安装也会启用以下`fabric-carpet`的特性：
+默认状态下安装也会启用以下 `fabric-carpet` 的特性。
 
 - 启用 [`renewableSponges`](https://github.com/gnembon/fabric-carpet/wiki/Current-Available-Settings#renewablesponges) 选项以再生海绵。
   - 运行指令 `/carpet removeDefault renewableSponges` 可禁用该特性

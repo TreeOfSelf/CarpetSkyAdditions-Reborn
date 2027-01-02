@@ -1,8 +1,7 @@
 ## Mod Features
 
-All features are off by default. In a new SkyBlock world, every feature below that says "Disable with `removeDefault`"
-is turned on automatically (see `autoEnableDefaultSettings` in [Installation](installation.md#autoenabledefaultsettings)).
-Features that say "Enable with `setDefault`" stay off until you turn them on.
+Features enabled by default can be disabled using `removeDefault` (see `autoEnableDefaultSettings` in [Installation](installation.md#autoenabledefaultsettings)).
+All other features must be manually enabled using `setDefault`.
 
 #### Dead Coral and Coral Fans Erode into Sand
 
@@ -251,7 +250,7 @@ Bats and Dolphins drop an Echo Shard when killed by a Warden's Sonic Boom attack
 
 ---
 
-#### Ancient City Portals Malfunction
+#### Ancient City Portals Produce Chiseled Soulshale
 
 Provides *Chiseled Soulshale*
 
@@ -280,11 +279,8 @@ The tune is eight tones played one after the other, all with the Harp instrument
 | 8    | A<sub>4</sub>  | 15   |
 
 *Uses* is how many times a newly placed Note Block must be used to tune it.
-A Note Block plays Harp on top of blocks without their own instrument, such as Dirt.
-Stone does not work, since it gives a Bass Drum.
 
-The whole tune must be played within 15 seconds. The portal only listens to the last eight tones, so after a wrong
-tone, just play the tune again from the beginning. Both hitting the Note Blocks and powering them with redstone works.
+The whole tune must be played within 15 seconds.
 
 The portal ignores all tones for 60 seconds after it has malfunctioned.
 
@@ -395,19 +391,11 @@ Provides additional *Ice Crystals*
 
 Disable with ```/carpetskyadditions removeDefault spreadingIceCrystals```
 
-When an Ice Crystal is attached to Packed Ice at light level 4 or lower, it can spread to nearby air blocks.
-Both block light and sky light count, and sky light counts as full daylight even at night,
-so keep the area covered and away from torches.
-Ice Crystals emit light level 4 themselves, which doesn't stop them from spreading.
+Ice Crystals attached to Packed Ice can spread at a light level of 4 or lower. Light emitted by Ice Crystals themselves does not prevent spreading.
 
-It only spreads to blocks which match the same conditions: the new Ice Crystal needs Packed Ice on at least one side
-to attach to, and light level 4 or lower.
-It can spread to a location up to 4 blocks away horizontally and 2 vertically.
-Closer blocks are more likely.
-It can only spread to locations with fewer than 8 Ice Crystals in a 9x5x9 area around.
+New Ice Crystals must also be attached to Packed Ice at a light level of 4 or lower.
 
-In SkyBlock worlds, Ice Crystals can otherwise only be bought from the Wandering Trader.
-This makes them renewable without relying on trades.
+The maximum spreading distance is 4 blocks horizontally and 2 blocks vertically, with closer blocks more likely to be selected. The target location must have fewer than 8 Ice Crystals within a surrounding 9x5x9 area.
 
 ---
 
@@ -478,7 +466,9 @@ This does not affect entities with a custom name tag.
 
 Provides *Trial Chamber Loot*
 
-Disable generation with ```/carpetskyadditions setDefault generateTrialChambers false```
+This feature is always enabled and has no dedicated rule.
+
+Disable Trial Chamber generation with ```/carpetskyadditions setDefault generateTrialChambers false```
 
 Breeze Rods when used on an unactivated Trial Spawner turns it into a Breeze Trial Spawner.
 This is how you obtain the loot from Trial Spawners.
