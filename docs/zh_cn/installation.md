@@ -82,6 +82,4 @@ When set to `NO_TREE`, the `skyblock_no_tree` datapack is enabled in the same wa
 
 _默认值为 true_
 
-当设为 `true` 时，在首次使用 `空岛` 生成方式创建世界时，将启用默认的空岛设置。Other worlds are left alone: no `carpetskyadditions.conf` is written for them, and every rule keeps its Carpet default (off).
-Changes made in an existing world are kept. When an update adds new SkyBlock settings, they are turned on once the next time the world starts. Turning them off again sticks.
-The world's `carpetskyadditions_known_settings.txt` lists the settings it was already given.
+When `true`, the default SkyBlock settings are enabled when first starting a world with `SkyBlock` generation.
