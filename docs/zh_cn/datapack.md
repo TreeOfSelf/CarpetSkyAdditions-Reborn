@@ -13,8 +13,7 @@
 
 世界出生平台使用的是在
 `data/carpetskyadditions/worldgen/configured_feature/spawn_platform.json`
-中定义的一个已配置特性。
-默认情况下，它会在 y=63 的高度，以 (-4, -1) 的偏移量加载
+中定义的一个已配置特性。默认情况下，它会在 y=63 的高度，以 (-4, -1) 的偏移量加载
 `data/carpetskyadditions/structures/spawn_platform.nbt`
 中定义的结构。
 
@@ -50,7 +49,7 @@
 
 通过在数据包中删除 `skyblock/data/minecraft/loot_table/entities/piglin_brute.json` 可移除该特性
 
-一个 Carpet 设置可使猪灵蛮兵在堡垒遗迹中生成。 这些猪灵蛮兵有概率掉落远古残骸。
+一个 Carpet 设置可使猪灵蛮兵在堡垒遗迹中生成。这些猪灵蛮兵有概率掉落远古残骸。
 
 ---
 
@@ -73,6 +72,16 @@
 通过在数据包中删除 `skyblock/data/skyblock/recipe/glow_berries.json` 可移除该特性
 
 使用荧光墨囊和甜浆果合成发光浆果。
+
+---
+
+#### 可合成雕纹灵魂页岩
+
+提供 _雕纹灵魂页岩_
+
+通过在数据包中删除 `skyblock/data/skyblock/recipe/chiseled_soulshale.json` 可移除该特性
+
+将 4 个雕纹深板岩围绕回响碎片摆放，可合成4个錾制灵魂页岩。
 
 ---
 
@@ -156,7 +165,7 @@ _其中铜、红石和青金石需要使用对应的方块。_
 
 #### 苦力怕在特定结构中掉落对应唱片或唱片残片
 
-提供音乐唱片 _Pigstep_、_otherside_、_5_、_Precipice_ 和 _Creator_
+提供音乐唱片 _Pigstep_、_otherside_、_5_、_Precipice_、_Creator_ 和 _Flurry_
 
 通过在数据包中删除 `skyblock/data/minecraft/loot_table/entities/creeper.json` 可移除该特性
 
@@ -167,6 +176,8 @@ _其中铜、红石和青金石需要使用对应的方块。_
 当苦力怕在远古城市中被骷髅击杀时，有概率掉落唱片碎片 5。
 
 当苦力怕在试炼密室中被骷髅击杀时，有概率掉落音乐唱片 Precipice 或 Creator。
+
+当苦力怕在雪屋内被骷髅击杀时，有概率掉落音乐唱片 Flurry。
 
 ---
 
@@ -182,7 +193,7 @@ _其中铜、红石和青金石需要使用对应的方块。_
 
 #### 盛开的杜鹃花丛掉落孢子花
 
-提供_孢子花_
+提&#x4F9B;_&#x5B62;子花_
 
 通过在数据包中删除 `skyblock/data/minecraft/loot_table/blocks/flowering_azaliea_leaves.json` 可移除该特性
 
@@ -352,8 +363,7 @@ _其中铜、红石和青金石需要使用对应的方块。_
 
 完成奖励 _沙丘盔甲纹饰锻造模板_
 
-必须按照[此处](http://zh.minecraft.wiki/w/%E6%B2%99%E6%BC%A0%E7%A5%9E%E6%AE%BF/%E7%BB%93%E6%9E%84)所述的结构，建造一个完全一致的沙漠神殿复制品。
-该结构可以面向任意方向。 只需满足从蓝色陶瓦层到顶部之间的结构要求即可。
+必须按照[此处](http://zh.minecraft.wiki/w/%E6%B2%99%E6%BC%A0%E7%A5%9E%E6%AE%BF/%E7%BB%93%E6%9E%84)所述的结构，建造一个完全一致的沙漠神殿复制品。该结构可以面向任意方向。只需满足从蓝色陶瓦层到顶部之间的结构要求即可。
 
 当一只尸壳在沙漠神殿中央的蓝色陶瓦上被击杀时，将授予该进度。
 

@@ -82,8 +82,8 @@
   "carpetskyadditions.rule.spreadingCoral.desc": "允许珊瑚传播到附近的方解石上",
   "carpetskyadditions.rule.spreadingCoral.extra.0": "珊瑚传播到方解石上的概率随坐标的不同而变化",
   "carpetskyadditions.rule.maxWanderingTraderSpawnChance.name": "流浪商人生成概率上限",
-  "carpetskyadditions.rule.maxWanderingTraderSpawnChance.desc": "流浪商人的最大生成概率",
-  "carpetskyadditions.rule.maxWanderingTraderSpawnChance.extra.0": "这个值从0.025开始，每当流浪商人生成失败时会增加0.025，直到达到最大生成概率",
+  "carpetskyadditions.rule.maxWanderingTraderSpawnChance.desc": "每位玩家对应的流浪商人生成概率",
+  "carpetskyadditions.rule.maxWanderingTraderSpawnChance.extra.0": "每隔该值设定的游戏刻，都会以该概率为每位玩家尝试生成流浪商人，除非该玩家周围48格范围内已有流浪商人",
   "carpetskyadditions.rule.wanderingTraderSpawnRate.name": "流浪商人生成尝试间隔",
   "carpetskyadditions.rule.wanderingTraderSpawnRate.desc": "流浪商人在每个游戏刻生成的概率"
 }
