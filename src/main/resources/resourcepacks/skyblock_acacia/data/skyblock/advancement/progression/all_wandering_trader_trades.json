@@ -194,18 +194,6 @@
         ]
       }
     },
-    "has_oak_sapling": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:oak_sapling"
-            ]
-          }
-        ]
-      }
-    },
     "has_spruce_sapling": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -230,18 +218,6 @@
         ]
       }
     },
-    "has_acacia_sapling": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:acacia_sapling"
-            ]
-          }
-        ]
-      }
-    },
     "has_jungle_sapling": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -254,6 +230,18 @@
         ]
       }
     },
+    "has_acacia_sapling": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:acacia_sapling"
+            ]
+          }
+        ]
+      }
+    },
     "has_dark_oak_sapling": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -261,6 +249,18 @@
           {
             "items": [
               "minecraft:dark_oak_sapling"
+            ]
+          }
+        ]
+      }
+    },
+    "has_oak_sapling": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:oak_sapling"
             ]
           }
         ]
@@ -381,6 +381,54 @@
           {
             "items": [
               "minecraft:pale_hanging_moss"
+            ]
+          }
+        ]
+      }
+    },
+    "has_tall_dry_grass": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:tall_dry_grass"
+            ]
+          }
+        ]
+      }
+    },
+    "has_firefly_bush": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:firefly_bush"
+            ]
+          }
+        ]
+      }
+    },
+    "has_poplar_sapling": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:poplar_sapling"
+            ]
+          }
+        ]
+      }
+    },
+    "has_sulfur_spike": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:sulfur_spike"
             ]
           }
         ]

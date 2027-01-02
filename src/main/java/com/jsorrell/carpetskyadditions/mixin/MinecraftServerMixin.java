@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.storage.ServerLevelData;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -54,11 +56,21 @@ public abstract class MinecraftServerMixin {
             SkyAdditionsSettings.LOG.error("Failed to update config", e);
         }
 
-        // Write defaults
+        // Write defaults, but only for SkyBlock worlds
         SkyAdditionsConfig config = AutoConfig.getConfigHolder(SkyAdditionsConfig.class).get();
-        if (config.autoEnableDefaultSettings) {
+        if (config.autoEnableDefaultSettings && isSkyBlockWorld()) {
             SkyBlockDefaults.writeDefaults(worldSavePath);
         }
+    }
+
+    // Same lookup createLevels uses for the overworld; the registries are set in the constructor
+    @Unique
+    private boolean isSkyBlockWorld() {
+        LevelStem overworld = registries()
+            .compositeAccess()
+            .lookupOrThrow(Registries.LEVEL_STEM)
+            .getValue(LevelStem.OVERWORLD);
+        return overworld != null && overworld.generator() instanceof SkyBlockChunkGenerator;
     }
 
     @Inject(

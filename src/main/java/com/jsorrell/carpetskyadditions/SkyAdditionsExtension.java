@@ -11,6 +11,7 @@ import com.jsorrell.carpetskyadditions.config.SkyAdditionsConfig;
 import com.jsorrell.carpetskyadditions.events.UseBreezeRodOnTrialSpawner;
 import com.jsorrell.carpetskyadditions.gen.SkyBlockChunkGenerator;
 import com.jsorrell.carpetskyadditions.gen.feature.SkyAdditionsFeatures;
+import com.jsorrell.carpetskyadditions.helpers.AncientPortalSoulshale;
 import com.jsorrell.carpetskyadditions.helpers.PiglinBruteSpawnPredicate;
 import com.jsorrell.carpetskyadditions.helpers.SkyAdditionsMinecartComparatorLogic;
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
@@ -83,7 +84,9 @@ public class SkyAdditionsExtension implements CarpetExtension, ModInitializer {
         SkyAdditionsLootItemConditions.bootstrap();
         MinecartComparatorLogicRegistry.register(EntityTypes.MINECART, new SkyAdditionsMinecartComparatorLogic());
         SkyAdditionsDataPacks.register();
+        SkyAdditionsLootInjection.register();
         UseBreezeRodOnTrialSpawner.register();
+        AncientPortalSoulshale.register();
     }
 
     private void onServerStarted(MinecraftServer server) {

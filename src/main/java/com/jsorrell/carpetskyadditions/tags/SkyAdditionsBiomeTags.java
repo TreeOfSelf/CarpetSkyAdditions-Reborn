@@ -7,6 +7,7 @@ import net.minecraft.world.level.biome.Biome;
 
 public class SkyAdditionsBiomeTags {
     public static final TagKey<Biome> WANDERING_TRADER_SPAWNS_ON_CAMEL = create("wandering_trader_spawns_on_camel");
+    public static final TagKey<Biome> DEAD_BUSH_BECOMES_RED_SHRUB = create("dead_bush_becomes_red_shrub");
 
     private static TagKey<Biome> create(String name) {
         return TagKey.create(Registries.BIOME, new SkyAdditionsResourceLocation(name).getResourceLocation());

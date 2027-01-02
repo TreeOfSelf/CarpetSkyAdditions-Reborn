@@ -2,7 +2,6 @@ package com.jsorrell.carpetskyadditions.mixin;
 
 import com.jsorrell.carpetskyadditions.fakes.CamelInterface;
 import com.jsorrell.carpetskyadditions.helpers.TraderCamelHelper;
-import com.jsorrell.carpetskyadditions.helpers.WanderingTraderHelper;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
@@ -49,11 +48,6 @@ public abstract class WanderingTraderMixin extends AbstractVillager {
         } else {
             throw new AssertionError("Not wandering trader");
         }
-    }
-
-    @Inject(method = "updateTrades", at = @At("TAIL"))
-    private void addSkyAdditionsTrades(net.minecraft.server.level.ServerLevel serverLevel, CallbackInfo ci) {
-        WanderingTraderHelper.addSkyAdditionsTrades(asTrader());
     }
 
     @Override

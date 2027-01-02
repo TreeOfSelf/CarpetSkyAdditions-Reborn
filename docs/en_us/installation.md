@@ -11,7 +11,9 @@ tree instead of an Oak tree.
 If you want an even harder challenge, enable the datapack `"carpetskyadditions/skyblock_no_tree"` to start with only
 a platform without any tree.
 
-All datapacks are also available with a More Mob Heads (Vanilla Tweaks) variant.
+`skyblock_acacia` and `skyblock_no_tree` must be placed above `skyblock` in the datapack list, and they cannot be used at the same time.
+
+The datapack `"carpetskyadditions/skyblock_mmh"` adds More Mob Heads (Vanilla Tweaks) and can be enabled together with any of the other datapacks, in any order.
 
 ## Singleplayer
 
@@ -23,7 +25,7 @@ All datapacks are also available with a More Mob Heads (Vanilla Tweaks) variant.
 - Start Minecraft and `Create New World`
 - Set Allow Cheats to `ON` so you will be able to enable/disable mod features
 - Enable the Datapack `carpetskyadditions/skyblock`
-- Optionally enable the Datapack `carpetskyadditions/skyblock_acacia` for an Acacia Tree start (or check out any of the other datapacks)
+- Optionally enable the Datapack `carpetskyadditions/skyblock_acacia` for an Acacia Tree start, or `carpetskyadditions/skyblock_no_tree` for a start without a tree (only one of them), placed above `carpetskyadditions/skyblock` (or check out any of the other datapacks)
 - Choose `World Type: SkyBlock`
 - Create the World
 
@@ -41,7 +43,7 @@ The mod is only required server-side.
 - Open `server.properties`
 - Change `level-type=minecraft\:normal` to `level-type=carpetskyadditions\:skyblock`
 - Move `carpetskyadditions\:skyblock` from `initial-disabled-packs` to `initial-enabled-packs`
-- Optionally move `carpetskyadditions\:skyblock_acacia` (or any other additional packs) from `initial-disabled-packs` to `initial-enabled-packs` for an Acacia Tree start
+- Optionally move `carpetskyadditions\:skyblock_acacia` (for an Acacia Tree start) or `carpetskyadditions\:skyblock_no_tree` (for a start without a tree), or any other additional packs, from `initial-disabled-packs` to `initial-enabled-packs`. List `carpetskyadditions\:skyblock` before the variant in `initial-enabled-packs`
 - Start the server
 
 ## Configuration
@@ -64,11 +66,20 @@ When `true`, the `skyblock` datapack is enabled by default when creating a new w
 
 ---
 
+### `enableMoreMobHeadsByDefault`
+
+*Defaults to false*
+
+When `true`, the `skyblock_mmh` datapack is enabled by default when creating a new world. Works with or without the `skyblock` datapack.
+
+---
+
 ### `initialTreeType`
 
 *Defaults to OAK*
 
 When set to `ACACIA`, the `skyblock_acacia` datapack is also enabled by default when creating a new world.
+When set to `NO_TREE`, the `skyblock_no_tree` datapack is enabled in the same way.
 
 Only takes effect when `enableDatapackByDefault` is `true`
 
@@ -79,3 +90,5 @@ Only takes effect when `enableDatapackByDefault` is `true`
 *Defaults to true*
 
 When `true`, the default SkyBlock settings are enabled when first starting a world with `SkyBlock` generation.
+Other worlds are left alone: no `carpetskyadditions.conf` is written for them, and every rule keeps its Carpet default (off).
+Settings are only written when the world has no `carpetskyadditions.conf` yet, so changes made in an existing world are kept.

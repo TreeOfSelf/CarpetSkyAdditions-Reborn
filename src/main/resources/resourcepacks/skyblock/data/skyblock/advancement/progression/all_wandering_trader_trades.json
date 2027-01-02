@@ -410,6 +410,30 @@
         ]
       }
     },
+    "has_poplar_sapling": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:poplar_sapling"
+            ]
+          }
+        ]
+      }
+    },
+    "has_sulfur_spike": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:sulfur_spike"
+            ]
+          }
+        ]
+      }
+    },
     "has_icicle": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {

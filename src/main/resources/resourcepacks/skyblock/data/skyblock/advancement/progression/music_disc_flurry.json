@@ -1,0 +1,29 @@
+{
+  "parent": "skyblock:progression/music_disc_pigstep",
+  "display": {
+    "icon": {
+      "id": "minecraft:music_disc_flurry"
+    },
+    "title": {
+      "translate": "Sounds a Lot Like Snow"
+    },
+    "description": {
+      "translate": "Get Flurry when a Skeleton kills a Creeper in an Igloo"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_music_disk_flurry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:music_disc_flurry"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

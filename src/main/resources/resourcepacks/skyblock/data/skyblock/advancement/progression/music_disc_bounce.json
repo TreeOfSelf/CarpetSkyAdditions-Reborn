@@ -1,0 +1,29 @@
+{
+  "parent": "skyblock:progression/music_disc_pigstep",
+  "display": {
+    "icon": {
+      "id": "minecraft:music_disc_bounce"
+    },
+    "title": {
+      "translate": "Bounce to the Beat"
+    },
+    "description": {
+      "translate": "Get Bounce when a Skeleton kills a Creeper in a Mineshaft in the Sulfur Caves"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_music_disk_bounce": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:music_disc_bounce"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

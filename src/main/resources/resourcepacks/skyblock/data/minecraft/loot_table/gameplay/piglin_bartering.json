@@ -245,10 +245,6 @@
           "type": "minecraft:item",
           "name": "minecraft:blackstone",
           "weight": 40,
-          "condition": {
-            "type": "minecraft:all_of",
-            "terms": []
-          },
           "modifier": [
             {
               "add": false,

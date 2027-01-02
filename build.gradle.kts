@@ -135,7 +135,7 @@ tasks.assemble.get().dependsOn(
   tasks.register<Zip>("zipSkyBlockDatapack") {
     description = "Zips the SkyBlock datapack"
     val tempDir = layout.buildDirectory.dir("datapack/skyblock")
-    copy {
+    sync {
       into(tempDir)
       from("src/main/resources/resourcepacks/skyblock")
     }

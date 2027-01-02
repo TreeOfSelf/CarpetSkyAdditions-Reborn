@@ -1,0 +1,27 @@
+{
+  "parent": "skyblock:progression/wandering_trader",
+  "display": {
+    "icon": {
+      "id": "minecraft:cinnabar"
+    },
+    "title": {
+      "translate": "Vermilion"
+    },
+    "description": {
+      "translate": "Craft Sulfur from Sulfur Spikes bought from a Wandering Trader, then blast it into Cinnabar"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_cinnabar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:cinnabar"
+          }
+        ]
+      }
+    }
+  }
+}
