@@ -75,13 +75,13 @@
 
 ---
 
-#### Chiseled Soulshale Craftable
+#### 可合成雕纹灵魂页岩
 
-Provides _Chiseled Soulshale_
+提供 _雕纹灵魂页岩_
 
-Disable by deleting `skyblock/data/skyblock/recipe/chiseled_soulshale.json`
+通过在数据包中删除 `skyblock/data/skyblock/recipe/chiseled_soulshale.json` 可移除该特性
 
-4 Chiseled Deepslate around an Echo Shard give 4 Chiseled Soulshale.
+将 4 个雕纹深板岩围绕回响碎片摆放，可合成4个錾制灵魂页岩。
 
 ---
 
@@ -165,7 +165,7 @@ _其中铜、红石和青金石需要使用对应的方块。_
 
 #### 苦力怕在特定结构中掉落对应唱片或唱片残片
 
-Provides the music discs _Pigstep_, _otherside_, _5_, _Precipice_, _Creator_, and _Flurry_
+提供音乐唱片 _Pigstep_、_otherside_、_5_、_Precipice_、_Creator_ 和 _Flurry_
 
 通过在数据包中删除 `skyblock/data/minecraft/loot_table/entities/creeper.json` 可移除该特性
 
@@ -177,7 +177,7 @@ Provides the music discs _Pigstep_, _otherside_, _5_, _Precipice_, _Creator_, an
 
 当苦力怕在试炼密室中被骷髅击杀时，有概率掉落音乐唱片 Precipice 或 Creator。
 
-When Creepers are killed by Skeletons in Igloos, they can drop the Music Disc "Flurry".
+当苦力怕在雪屋内被骷髅击杀时，有概率掉落音乐唱片 Flurry。
 
 ---
 
