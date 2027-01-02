@@ -1,5 +1,9 @@
 ## 模组特性
 
+All features are off by default. In a new SkyBlock world, every feature below that says "Disable with `removeDefault`"
+is turned on automatically (see `autoEnableDefaultSettings` in [Installation](installation.md#autoenabledefaultsettings)).
+Features that say "Enable with `setDefault`" stay off until you turn them on.
+
 #### 失活的珊瑚和失活的珊瑚扇可以冲蚀成沙
 
 提供额外的 _沙子_ 与 _红沙_
@@ -195,11 +199,17 @@
 
 #### 枯萎的灌木可用水重新滋润
 
-提供 _灌木丛_
+Provides _Bushes_ and _Red Shrubs_
 
 通过指令 `/carpetskyadditions removeDefault doDeadBushToBush` 可禁用该特性
 
-对枯萎的灌木使用水瓶会将其转变为灌木丛。
+Using a Water Bottle on a Dead Bush waters it. The Dead Bush drips for a while and then grows into a Bush.
+The Dead Bush must stand on a block a Bush can grow on, such as Dirt or Grass. On Sand the Water Bottle is not used, and the Dead Bush only gives off smoke.
+A Dead Bush that is already dripping cannot be watered again.
+
+In a Dappled Forest the Dead Bush grows into a Red Shrub instead.
+The biomes are set by the biome tag `#carpetskyadditions:dead_bush_becomes_red_shrub`.
+Disable only the Red Shrubs with `/carpetskyadditions removeDefault doDeadBushToRedShrub`
 
 ---
 
@@ -230,6 +240,45 @@
 通过指令 `/carpetskyadditions removeDefault renewableEchoShards` 可禁用该特性
 
 蝙蝠和海豚在被监守者释放的音爆杀死时会掉落回响碎片。
+
+---
+
+#### Ancient City Portals Malfunction
+
+Provides _Chiseled Soulshale_
+
+Disable with `/carpetskyadditions removeDefault doAncientPortalSoulshale`
+
+Play the right tune on Note Blocks in front of an Ancient City portal.
+The portal answers by playing the tune back, tries to start, breaks down, and spits out a Chiseled Soulshale towards the nearest player.
+It lands 4 to 5 blocks from the portal, so build a floor there to keep it from falling into the void.
+
+The Note Blocks must be inside the Ancient City and within 12 blocks of the portal frame.
+The portal frame must be complete.
+
+Apart from that, the placement of the Note Blocks does not matter, only the order they are played in.
+
+The tune is eight tones played one after the other, all with the Harp instrument:
+
+| Tone | Note           | Uses |
+| ---- | -------------- | ---- |
+| 1    | Bb<sub>3</sub> | 4    |
+| 2    | D#<sub>4</sub> | 9    |
+| 3    | G<sub>4</sub>  | 13   |
+| 4    | G#<sub>4</sub> | 14   |
+| 5    | D<sub>4</sub>  | 8    |
+| 6    | C#<sub>4</sub> | 7    |
+| 7    | E<sub>4</sub>  | 10   |
+| 8    | A<sub>4</sub>  | 15   |
+
+_Uses_ is how many times a newly placed Note Block must be used to tune it.
+A Note Block plays Harp on top of blocks without their own instrument, such as Dirt.
+Stone does not work, since it gives a Bass Drum.
+
+The whole tune must be played within 15 seconds. The portal only listens to the last eight tones, so after a wrong
+tone, just play the tune again from the beginning. Both hitting the Note Blocks and powering them with redstone works.
+
+The portal ignores all tones for 60 seconds after it has malfunctioned.
 
 ---
 
@@ -290,7 +339,9 @@
 
 提供 _骆驼_
 
-通过指令 `/carpetskyadditions removeDefault traderCamels` 可禁用该特性
+Enable with `/carpetskyadditions setDefault traderCamels true`
+
+\*\*\* Not automatically enabled in SkyBlock — Camels spawn naturally in Desert biomes since Minecraft 1.21.5 \*\*\*
 
 当流浪商人在沙漠或恶地生物群系中生成时（标签 `carpetskyadditions:wandering_trader_spawns_on_camel`），
 将不会携带商队羊驼，而是会骑乘一只骆驼。
@@ -314,6 +365,28 @@
 它只会向满足相同条件的方块扩散。水平方向最远可扩散 5 格，垂直方向最远 2 格。距离越近的方块概率越高。在其周围 5x2x5 的范围内（上下两半均计数），最多只能存在 15 个小型垂滴叶方块。
 
 在空岛世界中，小型垂滴叶通常非常稀缺，因为它们只能通过流浪商人一次获得 10 个。该机制允许对其进行农场化和更频繁的使用。
+
+---
+
+#### Ice Crystals Can Spread
+
+Provides additional _Ice Crystals_
+
+Disable with `/carpetskyadditions removeDefault spreadingIceCrystals`
+
+When an Ice Crystal is attached to Packed Ice at light level 4 or lower, it can spread to nearby air blocks.
+Both block light and sky light count, and sky light counts as full daylight even at night,
+so keep the area covered and away from torches.
+Ice Crystals emit light level 4 themselves, which doesn't stop them from spreading.
+
+It only spreads to blocks which match the same conditions: the new Ice Crystal needs Packed Ice on at least one side
+to attach to, and light level 4 or lower.
+It can spread to a location up to 4 blocks away horizontally and 2 vertically.
+Closer blocks are more likely.
+It can only spread to locations with fewer than 8 Ice Crystals in a 9x5x9 area around.
+
+In SkyBlock worlds, Ice Crystals can otherwise only be bought from the Wandering Trader.
+This makes them renewable without relying on trades.
 
 ---
 
@@ -365,7 +438,7 @@
 
 提供 _旋风棒_
 
-通过指令 `/carpetskyadditions setDefault blazeToBreeze false` 可禁用该特性
+Disable with `/carpetskyadditions removeDefault blazeToBreeze`
 
 烈焰人从下界进入主世界时会转变为旋风人。带有自定义名称标签的实体不受影响。
 
@@ -385,7 +458,7 @@
 
 提供 _嘎吱之心_ 和 _树脂_
 
-通过指令 `/carpetskyadditions setDefault paleBlossomCreakingHeart false` 可禁用该特性
+Disable with `/carpetskyadditions removeDefault paleBlossomCreakingHeart`
 
 如果在苍白之园生物群系中，将四个苍白橡树树苗放置在一朵开启的眼眸花附近，苍白橡树有 10% 的概率生成一个嘎吱之心。
 
