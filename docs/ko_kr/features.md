@@ -475,7 +475,9 @@ This does not affect entities with a custom name tag.
 
 Provides _Trial Chamber Loot_
 
-Disable generation with `/carpetskyadditions setDefault generateTrialChambers false`
+This feature is always enabled and has no dedicated rule.
+
+Disable Trial Chamber generation with `/carpetskyadditions setDefault generateTrialChambers false`
 
 Breeze Rods when used on an unactivated Trial Spawner turns it into a Breeze Trial Spawner.
 This is how you obtain the loot from Trial Spawners.
