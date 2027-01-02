@@ -1,8 +1,7 @@
 ## Mod Features
 
-All features are off by default. In a new SkyBlock world, every feature below that says "Disable with `removeDefault`"
-is turned on automatically (see `autoEnableDefaultSettings` in [Installation](installation.md#autoenabledefaultsettings)).
-Features that say "Enable with `setDefault`" stay off until you turn them on.
+Features enabled by default can be disabled using `removeDefault` (see `autoEnableDefaultSettings` in [Installation](installation.md#autoenabledefaultsettings)).
+All other features must be manually enabled using `setDefault`.
 
 #### Dead Coral and Coral Fans Erode into Sand
 
