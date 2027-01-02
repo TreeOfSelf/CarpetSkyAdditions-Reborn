@@ -81,7 +81,7 @@
 
 通过在数据包中删除 `skyblock/data/skyblock/recipe/chiseled_soulshale.json` 可移除该特性
 
-将 4 个雕纹深板岩围绕回响碎片摆放，可合成4个錾制灵魂页岩。
+将 4 个雕纹深板岩围绕回响碎片摆放，可合成 4 个雕纹灵魂页岩。
 
 ---
 
@@ -193,7 +193,7 @@ _其中铜、红石和青金石需要使用对应的方块。_
 
 #### 盛开的杜鹃花丛掉落孢子花
 
-提&#x4F9B;_&#x5B62;子花_
+提供 _孢子花_
 
 通过在数据包中删除 `skyblock/data/minecraft/loot_table/blocks/flowering_azaliea_leaves.json` 可移除该特性
 
