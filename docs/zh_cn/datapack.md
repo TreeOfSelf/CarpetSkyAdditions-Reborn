@@ -75,6 +75,16 @@
 
 ---
 
+#### Chiseled Soulshale Craftable
+
+Provides _Chiseled Soulshale_
+
+Disable by deleting `skyblock/data/skyblock/recipe/chiseled_soulshale.json`
+
+4 Chiseled Deepslate around an Echo Shard give 4 Chiseled Soulshale.
+
+---
+
 #### 蜘蛛骑士掉落蜘蛛网
 
 提供 _蜘蛛网_
@@ -155,7 +165,7 @@ _其中铜、红石和青金石需要使用对应的方块。_
 
 #### 苦力怕在特定结构中掉落对应唱片或唱片残片
 
-提供音乐唱片 _Pigstep_、_otherside_、_5_、_Precipice_ 和 _Creator_
+Provides the music discs _Pigstep_, _otherside_, _5_, _Precipice_, _Creator_, and _Flurry_
 
 通过在数据包中删除 `skyblock/data/minecraft/loot_table/entities/creeper.json` 可移除该特性
 
@@ -166,6 +176,8 @@ _其中铜、红石和青金石需要使用对应的方块。_
 当苦力怕在远古城市中被骷髅击杀时，有概率掉落唱片碎片 5。
 
 当苦力怕在试炼密室中被骷髅击杀时，有概率掉落音乐唱片 Precipice 或 Creator。
+
+When Creepers are killed by Skeletons in Igloos, they can drop the Music Disc "Flurry".
 
 ---
 
