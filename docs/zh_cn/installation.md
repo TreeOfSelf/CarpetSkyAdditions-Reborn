@@ -8,7 +8,9 @@
 
 如果你想要最难的挑战，请启用数据包 `"carpetskyadditions/skyblock_no_tree"`，这样开局将只有一个平台，没有任何树。
 
-所有数据包都有 More Mob Heads (Vanilla Tweaks) 变体可供选择。
+`skyblock_acacia` and `skyblock_no_tree` must be placed above `skyblock` in the datapack list, and they cannot be used at the same time.
+
+The datapack `"carpetskyadditions/skyblock_mmh"` adds More Mob Heads (Vanilla Tweaks) and can be enabled together with any of the other datapacks, in any order.
 
 ## 单人游戏
 
@@ -18,7 +20,7 @@
 - 启动 Minecraft 并选择 `创建新的世界`
 - 将允许命令设置为 `开`，以便你能够启用/禁用模组功能
 - 启用数据包 `carpetskyadditions/skyblock`
-- 可选启用数据包 `carpetskyadditions/skyblock_acacia` 以使用金合欢树作为开局（或查看其他可用的数据包）
+- Optionally enable the Datapack `carpetskyadditions/skyblock_acacia` for an Acacia Tree start, or `carpetskyadditions/skyblock_no_tree` for a start without a tree (only one of them), placed above `carpetskyadditions/skyblock` (or check out any of the other datapacks)
 - 选择 `世界类型：空岛`
 - 创建世界
 
@@ -34,7 +36,7 @@
 - 打开配置文件 `server.properties`
 - 将 `level-type=minecraft\:normal`（世界生成类型：默认）修改为 `level-type=carpetskyadditions\:skyblock`（世界生成类型：空岛）
 - 将 `carpetskyadditions:skyblock` 从 `initial-disabled-packs` 移动到 `initial-enabled-packs`
-- 可选将 `carpetskyadditions:skyblock_acacia`（或其他附加数据包）从 `initial-disabled-packs` 移动到 `initial-enabled-packs`，以使用金合欢树作为开局
+- Optionally move `carpetskyadditions\:skyblock_acacia` (for an Acacia Tree start) or `carpetskyadditions\:skyblock_no_tree` (for a start without a tree), or any other additional packs, from `initial-disabled-packs` to `initial-enabled-packs`. List `carpetskyadditions\:skyblock` before the variant in `initial-enabled-packs`
 - 启动服务器
 
 ## 配置
@@ -57,11 +59,20 @@ _默认值为 false_
 
 ---
 
+### `enableMoreMobHeadsByDefault`
+
+_Defaults to false_
+
+When `true`, the `skyblock_mmh` datapack is enabled by default when creating a new world. Works with or without the `skyblock` datapack.
+
+---
+
 ### `initialTreeType`
 
 _默认值为 OAK_
 
 当设置为 `ACACIA` 时，在创建新世界时也会默认启用 `skyblock_acacia` 数据包。
+When set to `NO_TREE`, the `skyblock_no_tree` datapack is enabled in the same way.
 
 仅在 `enableDatapackByDefault` 为 `true` 时生效
 
@@ -71,4 +82,6 @@ _默认值为 OAK_
 
 _默认值为 true_
 
-当设为 `true` 时，在首次使用 `空岛` 生成方式创建世界时，将启用默认的空岛设置。
+当设为 `true` 时，在首次使用 `空岛` 生成方式创建世界时，将启用默认的空岛设置。Other worlds are left alone: no `carpetskyadditions.conf` is written for them, and every rule keeps its Carpet default (off).
+Changes made in an existing world are kept. When an update adds new SkyBlock settings, they are turned on once the next time the world starts. Turning them off again sticks.
+The world's `carpetskyadditions_known_settings.txt` lists the settings it was already given.
