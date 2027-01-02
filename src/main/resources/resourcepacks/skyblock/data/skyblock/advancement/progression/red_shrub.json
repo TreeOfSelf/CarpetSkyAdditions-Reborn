@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:red_shrub"
+    },
+    "title": {
+      "translate": "Seeing Red"
+    },
+    "description": {
+      "translate": "Water a Dead Bush in a Dappled Forest and wait for it to grow into a Red Shrub"
+    },
+    "frame": "goal"
+  },
+  "parent": "skyblock:progression/dead_bush",
+  "criteria": {
+    "red_shrub": {
+      "trigger": "carpetskyadditions:red_shrub"
+    }
+  }
+}

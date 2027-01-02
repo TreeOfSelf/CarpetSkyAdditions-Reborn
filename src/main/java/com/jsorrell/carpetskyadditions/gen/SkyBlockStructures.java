@@ -1,5 +1,6 @@
 package com.jsorrell.carpetskyadditions.gen;
 
+import com.jsorrell.carpetskyadditions.mixin.SinglePoolElementAccessor;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -24,7 +25,9 @@ import net.minecraft.world.level.block.entity.vault.VaultBlockEntity;
 import net.minecraft.world.level.block.entity.vault.VaultConfig;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
@@ -169,6 +172,22 @@ public class SkyBlockStructures {
     public static class AncientCityPortalStructure extends SkyBlockStructure {
         public AncientCityPortalStructure(StructurePiece piece) {
             super(piece);
+        }
+
+        public static boolean isCityCenter(StructurePiece piece) {
+            return piece instanceof PoolElementStructurePiece poolPiece
+                && poolPiece.getElement() instanceof SinglePoolElement element
+                && ((SinglePoolElementAccessor) element)
+                    .getTemplate()
+                    .left()
+                    .filter(id -> id.getNamespace().equals("minecraft")
+                        && id.getPath().startsWith("ancient_city/city_center/city_center"))
+                    .isPresent();
+        }
+
+        /** The box around the portal frame, including the opening. Must match the blocks placed in generate. */
+        public BoundingBox getFrame() {
+            return BoundingBox.fromCorners(offsetPos(13, 17, 10), offsetPos(13, 24, 31));
         }
 
         @Override

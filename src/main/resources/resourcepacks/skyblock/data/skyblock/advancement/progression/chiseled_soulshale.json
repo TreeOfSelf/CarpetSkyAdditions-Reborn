@@ -1,0 +1,20 @@
+{
+  "parent": "skyblock:progression/echo_shard",
+  "display": {
+    "icon": {
+      "id": "minecraft:chiseled_soulshale"
+    },
+    "title": {
+      "translate": "Out of Order"
+    },
+    "description": {
+      "translate": "Play the right tune in front of the Ancient City portal"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "chiseled_soulshale": {
+      "trigger": "carpetskyadditions:ancient_portal_soulshale"
+    }
+  }
+}

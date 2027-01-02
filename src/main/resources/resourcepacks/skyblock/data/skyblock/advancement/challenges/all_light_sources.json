@@ -927,6 +927,30 @@
           }
         ]
       }
+    },
+    "firefly_bush": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:firefly_bush"
+            ]
+          }
+        ]
+      }
+    },
+    "ice_crystal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:ice_crystal"
+            ]
+          }
+        ]
+      }
     }
   }
 }

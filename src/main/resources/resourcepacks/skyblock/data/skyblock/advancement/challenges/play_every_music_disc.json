@@ -605,6 +605,99 @@
         }
       }
     },
+    "play_tears": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_tears"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_lava_chicken": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_lava_chicken"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_bounce": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_bounce"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
     "play_flurry": {
       "trigger": "minecraft:item_used_on_block",
       "conditions": {

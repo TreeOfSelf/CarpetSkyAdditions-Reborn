@@ -1,6 +1,7 @@
 package com.jsorrell.carpetskyadditions.advancements.criterion;
 
 import com.jsorrell.carpetskyadditions.helpers.CoralSpreader;
+import com.jsorrell.carpetskyadditions.helpers.IceCrystalSpreader;
 import com.jsorrell.carpetskyadditions.helpers.SmallDripleafSpreader;
 import com.jsorrell.carpetskyadditions.util.SkyAdditionsResourceLocation;
 import com.jsorrell.carpetskyadditions.util.SkyAdditionsText;
@@ -30,7 +31,8 @@ public record SkyAdditionsLocationPredicate(
     Optional<Boolean> desertPyramidCheck,
     Optional<Boolean> coralConvertible,
     Optional<MinMaxBounds.Doubles> coralSuitability,
-    Optional<Boolean> smallDripleafCanSpread) {
+    Optional<Boolean> smallDripleafCanSpread,
+    Optional<Boolean> iceCrystalCanSpread) {
     public static final Codec<SkyAdditionsLocationPredicate> CODEC =
         RecordCodecBuilder.create(instance -> instance.group(
                 Codec.BOOL
@@ -44,7 +46,10 @@ public record SkyAdditionsLocationPredicate(
                     .forGetter(SkyAdditionsLocationPredicate::coralSuitability),
                 Codec.BOOL
                     .optionalFieldOf("small_dripleaf_spreadable")
-                    .forGetter(SkyAdditionsLocationPredicate::smallDripleafCanSpread))
+                    .forGetter(SkyAdditionsLocationPredicate::smallDripleafCanSpread),
+                Codec.BOOL
+                    .optionalFieldOf("ice_crystal_spreadable")
+                    .forGetter(SkyAdditionsLocationPredicate::iceCrystalCanSpread))
             .apply(instance, SkyAdditionsLocationPredicate::new));
 
     private boolean doDesertPyramidCheck(ServerLevel level, BlockPos blueTerracottaPos, boolean sendDebugMessage) {
@@ -142,6 +147,13 @@ public record SkyAdditionsLocationPredicate(
         if (smallDripleafCanSpread.isPresent()) {
             if (SmallDripleafSpreader.canSpreadFrom(level.getBlockState(blockPos), level, blockPos)
                 != smallDripleafCanSpread.get()) {
+                return false;
+            }
+        }
+
+        if (iceCrystalCanSpread.isPresent()) {
+            if (IceCrystalSpreader.canSpreadFrom(level.getBlockState(blockPos), level, blockPos)
+                != iceCrystalCanSpread.get()) {
                 return false;
             }
         }

@@ -41,7 +41,7 @@
               "condition": {
                 "entity": "this",
                 "predicate": {
-                  "nbt": "{carriedBlockState:{Name:\"minecraft:large_fern\"}}"
+                  "nbt": "{carriedBlockState:\"minecraft:large_fern\"}"
                 },
                 "type": "minecraft:entity_properties"
               }
@@ -52,7 +52,7 @@
               "condition": {
                 "entity": "this",
                 "predicate": {
-                  "nbt": "{carriedBlockState:{\"Name\":\"minecraft:tall_grass\"}}"
+                  "nbt": "{carriedBlockState:\"minecraft:tall_grass\"}"
                 },
                 "type": "minecraft:entity_properties"
               }

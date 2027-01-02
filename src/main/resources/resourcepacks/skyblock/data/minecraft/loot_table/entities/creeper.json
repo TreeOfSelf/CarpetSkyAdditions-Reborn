@@ -96,6 +96,18 @@
             {
               "type": "minecraft:tag",
               "expand": true,
+              "condition": {
+                "predicate": {
+                  "biomes": "minecraft:sulfur_caves",
+                  "structures": "minecraft:mineshaft"
+                },
+                "type": "minecraft:location_check"
+              },
+              "items": "#skyblock:creeper_drop_music_discs_sulfur_caves"
+            },
+            {
+              "type": "minecraft:tag",
+              "expand": true,
               "items": "#minecraft:creeper_drop_music_discs"
             }
           ]

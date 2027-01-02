@@ -44,6 +44,15 @@ public class ModMenuIntegration implements ModMenuApi {
                     .build());
 
             newWorldCategory.addEntry(entryBuilder
+                    .startBooleanToggle(
+                            Component.translatable("carpetskyadditions.config.option.enableMoreMobHeadsByDefault"),
+                            config.enableMoreMobHeadsByDefault)
+                    .setDefaultValue(false)
+                    .setTooltip(Component.translatable("carpetskyadditions.config.option.enableMoreMobHeadsByDefault.tooltip"))
+                    .setSaveConsumer(newValue -> config.enableMoreMobHeadsByDefault = newValue)
+                    .build());
+
+            newWorldCategory.addEntry(entryBuilder
                     .startEnumSelector(
                             Component.translatable("carpetskyadditions.config.option.initialTreeType"),
                             SkyAdditionsConfig.InitialTreeType.class,

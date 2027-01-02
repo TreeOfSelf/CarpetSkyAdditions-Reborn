@@ -1,0 +1,28 @@
+{
+  "parent": "skyblock:progression/wandering_trader",
+  "display": {
+    "icon": {
+      "id": "minecraft:ice_crystal"
+    },
+    "title": {
+      "translate": "Chilling Conditions"
+    },
+    "description": {
+      "translate": "Place an Ice Crystal where it can spread"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "place_spreadable_ice_crystal": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "predicate": {
+            "ice_crystal_spreadable": true
+          },
+          "type": "carpetskyadditions:location_check"
+        }
+      }
+    }
+  }
+}

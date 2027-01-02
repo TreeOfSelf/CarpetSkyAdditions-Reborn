@@ -6,6 +6,7 @@
   "datapack.carpetskyadditions.acacia": "Carpet Sky Additions: Acacia",
   "carpetskyadditions.tree.oak": "Eik",
   "carpetskyadditions.tree.acacia": "Acacia",
+  "carpetskyadditions.tree.no_tree": "Geen boom",
   "commands.skyisland.new.no_valid_positions": "Geen geldige eilandposities gevonden",
   "commands.skyisland.new.failed": "Genereren van nieuw eiland mislukt",
   "commands.skyisland.not_created": "Eiland nog niet gecreëerd",
