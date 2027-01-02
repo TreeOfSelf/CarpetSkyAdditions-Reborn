@@ -159,17 +159,17 @@ Provides the music discs _Pigstep_, _otherside_, _5_, _Precipice_, _Creator_, _B
 
 通过在数据包中删除 `skyblock/data/minecraft/loot_table/entities/creeper.json` 可移除该特性
 
-当苦力怕在堡垒遗迹中被骷髅击杀时，有概率掉落音乐唱片 Pigstep。
+When Creepers are killed by Skeletons in the Bastions, they can drop the Music Disc Pigstep.
 
-当苦力怕在要塞中被骷髅击杀时，有概率掉落音乐唱片 otherside。
+When Creepers are killed by Skeletons in the Strongholds, they can drop the Music Disc otherside.
 
 当苦力怕在远古城市中被骷髅击杀时，有概率掉落唱片碎片 5。
 
-当苦力怕在试炼密室中被骷髅击杀时，有概率掉落音乐唱片 Precipice 或 Creator。
+When Creepers are killed by Skeletons in the Trial Chambers, they can drop the Music Disc Precipice or Music Disc Creator.
 
-When Creepers are killed by Skeletons in a Mineshaft inside Sulfur Caves, they can drop Disc Bounce.
+When Creepers are killed by Skeletons in a Mineshaft inside Sulfur Caves, they can drop Music Disc Bounce.
 
-When Creepers are killed by Skeletons in an Igloo, they can drop Disc Flurry.
+When Creepers are killed by Skeletons in an Igloo, they can drop Music Disc Flurry.
 
 ---
 
